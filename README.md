@@ -138,6 +138,26 @@ demo\Binary\_001_H265_ReaderWriterLab.exe -auto
 | 无担保与责任限制 | 按“现状”提供，不提供明示或暗示担保；详见 `LICENSE` | 自行编译并验证实际场景、平台、码流兼容性与性能；自行承担使用与分发风险 |
 
 **快速自评**：① 你会分发源码或二进制吗？→ 先准备 GPLv3 对应源码与第三方声明。② 你要闭源/静态链接吗？→ 先确认能否接受 GPLv3 与 LGPL 义务。③ 你是商业/应用商店/硬件分发吗？→ 先评估 HEVC 专利，并处理上方两项“尚未完全核实”的来源。④ 不接受上述任一风险？→ 请不要使用或分发本仓库，或先完成替换/授权后再用。
+
+## 相关项目：Z 系音视频技术体系
+
+Z 系音视频技术体系由**音视频应用框架**、**基础视频支持库**和**基础音频支持库**组成。各仓库之间**没有强制代码依赖**，都能单独复制使用；但在技术体系上它们同属一个整体，由上层应用框架把编解码库集结成一套完整的纯 Pascal 媒体栈。
+
+- **音视频应用框架（上层，集结编解码库）**
+  - **[Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit)** —— 纯 Pascal 音视频容器、播放与流媒体框架：原生完成 MP4 / MKV / FLAC 的封装与解封装，调度 H.264 / H.265 视频编解码与 MP3 / AAC / FLAC / Opus 音频编解码（在 `dep/` 中以 `Z.*` 原名随库提供），支持 RTSP / RTMP 推流拉流和以音频为主时钟的原生播放器。
+  - **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** —— 应用级 Pascal 音频框架：把 MP3 / AAC / FLAC / Opus 四个基础音频编解码库（以 `MA.MP3.*` / `MA.AAC.*` / `MA.FLAC.*` / `MA.Opus.*` 形态）连同 MiniAudio 引擎、播放与采集、混音和空间音效集结为一套统一的 `MA.*` 音频栈。
+- **基础视频支持库（视频编解码，独立仓库）**
+  - **[Z-H264](https://github.com/PassByYou888/Z-H264)** —— 纯 Pascal H.264 Baseline 编解码库：Annex-B 裸流读写门面、片级并行多线程编码、多线程解码、Win64 x64 SIMD，GPL-3.0-or-later。
+  - **[Z-H265](https://github.com/PassByYou888/Z-H265)** —— 纯 Pascal H.265/HEVC 帧内 IRAP 编解码库：Annex-B 裸流读写门面、16x16 CTB 帧内编码与解码、片级并行多线程和帧级批解码、Win64 x64 SIMD，GPL-3.0-or-later。
+- **基础音频支持库（音频编解码，四个库互不依赖）**
+  - **[Z-MP3](https://github.com/PassByYou888/Z-MP3)** —— 独立的纯 Pascal MP3 编解码库（MPEG-1 Layer III 编码器 + 解码器，支持 WAV / ID3 / Xing-LAME）。
+  - **[Z-AAC](https://github.com/PassByYou888/Z-AAC)** —— 独立的纯 Pascal AAC-LC 编解码库（支持 ADTS / M4A / WAV 读写）。
+  - **[Z-Flac](https://github.com/PassByYou888/Z-Flac)** —— 独立的纯 Pascal 原生 FLAC 编解码库。
+  - **[Z-Opus](https://github.com/PassByYou888/Z-Opus)** —— 独立的纯 Pascal Opus（CELT-only）与 Ogg Opus 编解码库。
+- **构建工具**：**[Z-PasMake / pmmake](https://github.com/PassByYou888/Z-PasMake)** —— 上述仓库的演示工程统一由 pmmake 生成与构建。
+
+**本仓库在体系中的位置**：本仓库（Z-H265）是**基础视频支持库**，只负责 H.265/HEVC 帧内 IRAP 视频编解码，不强制依赖其他编解码仓库。[Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit) 的 `dep/` 带入了本仓库的 `Z.h265.*` 单元，用于容器封装、播放与流媒体；本仓库 `dep/` 中保留的 `Z.h264.Common` / `Stats` / `Types` 来自同属**基础视频支持库**的 [Z-H264](https://github.com/PassByYou888/Z-H264)，只承担共享颜色转换。音频侧由四个**基础音频支持库**（[Z-MP3](https://github.com/PassByYou888/Z-MP3)、[Z-AAC](https://github.com/PassByYou888/Z-AAC)、[Z-Flac](https://github.com/PassByYou888/Z-Flac)、[Z-Opus](https://github.com/PassByYou888/Z-Opus)）和音频应用框架 [MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal) 承担，并与本仓库在 Z-MediaKit 中汇合。
+
 ## 算法、著作权、专利与许可说明
 
 > 本节不是法律意见。商业使用请结合所在法域咨询专业律师。
