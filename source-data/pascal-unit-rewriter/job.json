@@ -1,0 +1,88 @@
+{
+  "schema": "pascal-unit-rewrite/v1",
+  "name": "Z-H265",
+  "description": "Rename Z.h265.* namespace to H265.* across Z-H265 repository",
+  "source_dir": "R:\\Z-H265",
+  "workspace_output": "D:\\Temp\\zh265_scb\\rewrite\\Z-H265.OX2",
+  "model_output": "D:\\Temp\\zh265_scb\\rewrite\\Z-H265_Model.OX2",
+  "units": [
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.BitStream.pas",
+      "new_name": "H265.BitStream.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.CABAC.pas",
+      "new_name": "H265.CABAC.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.CabacDec.Data.inc",
+      "new_name": "H265.CabacDec.Data.inc"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.Deblock.pas",
+      "new_name": "H265.Deblock.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.Decoder.pas",
+      "new_name": "H265.Decoder.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.Encoder.pas",
+      "new_name": "H265.Encoder.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.Image_LIB.pas",
+      "new_name": "H265.Image_LIB.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.InterPred.pas",
+      "new_name": "H265.InterPred.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.IntraPred.pas",
+      "new_name": "H265.IntraPred.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.Params.pas",
+      "new_name": "H265.Params.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.Reader.pas",
+      "new_name": "H265.Reader.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.Residual.pas",
+      "new_name": "H265.Residual.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.Simd.pas",
+      "new_name": "H265.Simd.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.Tables.Data.inc",
+      "new_name": "H265.Tables.Data.inc"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.Tables.Idct.inc",
+      "new_name": "H265.Tables.Idct.inc"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.Tables.pas",
+      "new_name": "H265.Tables.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.Transform.pas",
+      "new_name": "H265.Transform.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.Types.pas",
+      "new_name": "H265.Types.pas"
+    },
+    {
+      "source": "R:\\Z-H265\\src\\Z.h265.Writer.pas",
+      "new_name": "H265.Writer.pas"
+    }
+  ],
+  "symbols": [],
+  "custom": []
+}
