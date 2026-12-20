@@ -1,3 +1,6 @@
+// Portions derived from the libwebp reference implementation.
+// Copyright (c) 2010, Google Inc. All rights reserved. BSD-3-Clause.
+// See LICENSES/BSD-3-Clause-libwebp.txt.
 {******************************************************************************}
 {                                                                              }
 {  Z.MemoryRaster.WEBP                                                        }

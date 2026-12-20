@@ -1,3 +1,5 @@
+// pascal_jls (https://github.com/zekiguven/pascal_jls), Copyright (c) 2018 zekiguven.
+// MIT License; see LICENSES/MIT.txt. Modified for Z-H265 / Z framework in 2026.
 { ****************************************************************************** }
 { * JPEG-LS Codec https://github.com/zekiguven/pascal_jls                      * }
 { ****************************************************************************** }

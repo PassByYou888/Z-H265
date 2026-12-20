@@ -45,5 +45,5 @@
 ## 维护约定
 
 - `dep\` 是依赖闭包快照，不是 Z 系主库的开发入口；升级 Z 系基础或光栅库时，从 Z 母体重新计算闭包并整体替换本目录，不在此处单独改单个单元的逻辑。
-- `dep\` 内单元（含 3 个 `Z.h264.*` 共享单元）的版权随 Z 系主库/上游项目（作者：老张 / PassByYou888）；本仓库整体按根目录 `LICENSE` 的 GPL-3.0-or-later 分发。
+- `dep\` 内单元包含作者编写的 Z 系适配代码、来自 Z-H264 的 3 个 `Z.h264.*` 共享单元，以及第三方或上游派生组件（FFmpeg 表/参考实现、AGG/AggPasMod、pascal_jls、CharLS、JsonDataObjects、mbed TLS Blowfish、IJG JPEG、libwebp、FastMD5/MD5_Transform 汇编等）；版权归各自作者，并按各自许可使用。逐项清单与许可全文见仓库根目录 [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) 和 [`LICENSES/`](../LICENSES/)。本仓库整体按根目录 `LICENSE` 的 GPL-3.0-or-later 分发；`Z.AES.pas` 与 `Z.Int128.pas` 已于 2026-12-20 替换为独立编写的实现。
 - 本目录的文件清单来自实际编译引用；如果新增了 `src\` 单元并引入新的 Z 系单元，需要同步把对应 `.pas` / `.inc` / 资源补进 `dep\` 并重新跑一次全量 `pmmake` 编译。

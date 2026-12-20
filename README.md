@@ -36,6 +36,8 @@ Z-H265/
 ├─ README.md / README_en.md
 ├─ llms.txt
 ├─ LICENSE     GPL-3.0-or-later 全文与上游归属说明
+├─ THIRD_PARTY_NOTICES.md  第三方来源、版权与许可清单
+├─ LICENSES/   第三方许可全文（LGPL/MIT/BSD/Apache/IJG/AGG）
 └─ .gitignore
 ```
 
@@ -121,13 +123,13 @@ demo\Binary\_001_H265_ReaderWriterLab.exe -auto
 - **编译器与平台验证**：✅ FPC 3.2.2（Windows x64，Lazarus Release）：CodeBuilder 导出后 `pmmake` 基线编译 3/3 通过，PRP 改名后再次编译 3/3 通过，三台 `-auto` 自测 55 / 153 / 25 全部 PASS、0 FAIL、exit 0，`pmmake` 幂等（`corrected=0 kept=3`）。⚠️ 本次导出的仓库快照未用 Delphi 13 `dcc64` 单独复测；非 Win64 / ARM / 移动端走纯 Pascal 路径但未实测，需自行验证。
 - **能力边界**：编码器仅输出帧内 IRAP 图像（IDR_W_RADL / IDR_N_LP / CRA_NUT 可选），每次 `EncodeRaster` 都是一个独立可解码的访问单元，`gop` / `bFrame` 参数仅为调用形状兼容保留，`BFrameSupported = False`、有效 `Gop = 1`；不支持 HEVC Main/Main10、P/B 帧编码、10-bit、4:2:2/4:4:4、tiles/WPP、PCM/Transquant bypass、conformance window 裁剪；编码尺寸须为 16 的倍数。Reader 是访问单元索引 + 按需解码模型，不是流式播放器；不含 MP4/MKV 封装、不含音频、不含网络协议栈。纯 Pascal 编码速度远低于 x265，高分辨率/高帧率场景请实测后再决定是否采用。x64 SIMD `.obj` 是 Win64 COFF，非 Win64 目标不能链接。
 - **命名与依赖**：H.265 本体单元统一为 `H265.*`（含 `H265.*.inc`），以 `src\` 为唯一源码目录；`dep\` 是保留 `Z.*` 原名的 Z 系基础与光栅库闭包，其中 `Z.h264.*` 是共享颜色转换的 3 个依赖单元，属于闭包原样保留。
-- **许可证提示**：本仓库参考 FFmpeg / x265 的 HEVC 实现与查表（`H265.CabacDec.Data.inc` 表数据逐字来自 FFmpeg 生成的 CABAC 表），并包含来自 Z-H264（GPL-3.0-or-later）的共享辅助单元，因此整体按 GPL-3.0-or-later 发布，详见下文与 [`LICENSE`](LICENSE)。
+- **许可证提示**：本仓库整体按 GPL-3.0-or-later 发布。`src\` 中 `H265.CabacDec.Data.inc` 的 CABAC 表逐字来自 FFmpeg，部分解析/滤波/变换单元参照 FFmpeg HEVC 实现（LGPL-2.1-or-later）；`dep\` 还包含来自 Z-H264 的共享单元以及 AGG/AggPasMod、pascal_jls、CharLS、JsonDataObjects、mbed TLS Blowfish、IJG JPEG、libwebp 和 MD5 汇编等第三方/派生组件。逐项归属与许可全文见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 和 [`LICENSES/`](LICENSES/)。本仓库不包含 x265 源代码。
 
 ## 算法、著作权、专利与许可说明
 
 > 本节不是法律意见。商业使用请结合所在法域咨询专业律师。
 
-- **著作权与许可**：本仓库的 `src\`、`demo\`、文档与 `dep\` 中的 Z 系库由作者（老张 / PassByYou888）编写或整理，按根目录 [`LICENSE`](LICENSE) 的 **GNU General Public License v3.0 or later** 发布（Copyright (C) 2026 老张）。`src\H265.CabacDec.Data.inc` 的 CABAC 归一化/区间表逐字取自 FFmpeg 生成的查表，`H265.Deblock.pas` 等按 FFmpeg 的 HEVC 滤波与解码顺序实现，CABAC 引擎与 x265/FFmpeg 逐 bit 一致；`dep\Z.h264.Common.pas` / `Z.h264.Stats.pas` / `Z.h264.Types.pas` 来自 GPL-3.0-or-later 的 Z-H264 项目。相关来源说明保留在源码头注释中。GPLv3 要求分发（包括二进制分发）时提供对应源码并沿用 GPLv3 许可；如需要宽松许可证版本，必须替换上述查表与参考实现部分，本仓库未做这种剥离。
+- **著作权与许可**：本仓库的 `src\`（除下方列出的 FFmpeg 派生部分外）、`demo\`、`source-data\` 与项目文档由作者（老张 / PassByYou888）编写，按根目录 [`LICENSE`](LICENSE) 的 **GNU General Public License v3.0 or later** 发布（Copyright (C) 2026 老张）。`dep\` 中既有作者编写/整理的 Z 系适配代码，也包含第三方组件与上游派生部分：FFmpeg 的 CABAC 查表与 HEVC 参考实现（LGPL-2.1-or-later）、Z-H264 共享单元（GPL-3.0-or-later）、AGG/AggPasMod、pascal_jls（MIT）、CharLS（BSD-3-Clause）、JsonDataObjects（MIT）、mbed TLS Blowfish（Apache-2.0）、IJG JPEG、libwebp（BSD-3-Clause）和 FastMD5/MD5_Transform 汇编（LGPL-3.0-or-later 选项）。这些部分的版权归各自作者，完整清单、文件对应关系与许可全文见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 和 [`LICENSES/`](LICENSES/)。`dep/Z.AES.pas` 与 `dep/Z.Int128.pas` 已于 2026-12-20 替换为独立编写的实现，不再含来源不明代码。x265 仅作为兼容性/测试对照名称出现，本仓库不含其源码。GPLv3 要求分发（包括二进制分发）时提供对应源码并沿用 GPLv3 许可并保留第三方版权/许可声明；如需要宽松许可证版本，必须替换上述查表、参考实现与受 GPL/LGPL 约束的部分，本仓库未做这种剥离。
 - **格式与实现**：实现的是 ITU-T H.265 / ISO/IEC 23008-2（HEVC）的帧内 IRAP 子集与 Annex-B 字节流格式。ISO/IEC 标准文本本身受著作权保护，本仓库未附带规范文本；源码中的量化表、CABAC 状态表、扫描表、变换矩阵等为互操作所需的规范定义数值。x64 SIMD 目标文件由仓库内汇编源在 Win64 环境生成/随仓库提供。
 - **算法**：CABAC 算术编解码、反量化与整数变换、planar/DC/角度帧内预测、残差扫描与环路去块均为公开的数学与工程方法；著作权保护具体代码表达，不延及抽象算法或格式思想，不同法域认定不同。
 - **专利**：H.265 / HEVC 不是免版税标准。Access Advance、Via LA（HEVC / VVC 等专利池）及其他独立许可方管理大量 HEVC 专利；专利具有地域性和时效性，改进专利或延续案可能仍有效。商业分发 HEVC 编码器或解码器（尤其硬件产品或应用商店软件）在部分国家/地区可能需要取得专利许可；作者未做专利检索或 FTO 分析，也不提供任何专利许可（GPLv3 仅涉及代码著作权）。商业发布前请自行检索或咨询律师；需要免版税替代时可考虑作者的其他编解码仓库。
@@ -136,7 +138,7 @@ demo\Binary\_001_H265_ReaderWriterLab.exe -auto
 
 ## 许可证
 
-**GPL-3.0-or-later** —— 可自由使用、复制、修改、分发，分发衍生作品或二进制时须沿用 GPLv3 并提供对应源码，同时保留版权与许可声明。由于包含来自 FFmpeg 的 CABAC 查表与 Z-H264 的共享辅助单元，本仓库不适合直接以 MIT 等宽松许可证再发布。全文见 [`LICENSE`](LICENSE)。
+**GPL-3.0-or-later** —— 可自由使用、复制、修改、分发，分发衍生作品或二进制时须沿用 GPLv3 并提供对应源码，同时保留本仓库及第三方版权/许可声明（见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 [`LICENSES/`](LICENSES/)）。由于包含 FFmpeg 派生部分、Z-H264 共享单元、LGPL/MPL/Apache/BSD/MIT/IJG/AGG 组件及内置字体资源，本仓库不能直接改写为 MIT 等单一宽松许可；第三方许可全文仍适用于各自组件。全文见 [`LICENSE`](LICENSE)。
 
 ## 关于作者
 

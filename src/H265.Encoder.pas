@@ -1,3 +1,11 @@
+// -----------------------------------------------------------------------------
+// Portions derived from FFmpeg's HEVC implementation.
+// FFmpeg: Copyright (c) 2012-2013 Guillaume Martres, Gildas Cocherel and
+// FFmpeg contributors. FFmpeg is licensed under LGPL-2.1-or-later.
+// See LICENSES/LGPL-2.1.txt and THIRD_PARTY_NOTICES.md.
+// Modified for Z-H265 in 2026 by PassByYou888 (Lao Zhang): Pascal rewrite,
+// intra-IRAP subset, naming and Z-framework integration.
+// -----------------------------------------------------------------------------
 unit H265.Encoder;
 { H.265/HEVC encoder.
 

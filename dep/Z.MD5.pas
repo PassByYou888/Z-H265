@@ -1,4 +1,8 @@
-﻿{ ******************************************************************************
+// Assembly routines based on Peter Sawatzki (32-bit) and MD5_Transform-x64:
+// Copyright (C) 2018-2020 Ritlabs, SRL; Copyright (C) 2020-2025 Maxim Masiutin.
+// Dual-licensed MPL-2.0 or LGPL-3.0-or-later; this repository uses LGPL-3.0-or-later.
+// See LICENSES/LGPL-3.0.txt and THIRD_PARTY_NOTICES.md.
+{ ******************************************************************************
   * Z.MD5 – Fast MD5 Message‑Digest Implementation
   *
   * This unit provides a high‑performance MD5 hash function, optimized for

@@ -1,3 +1,6 @@
+// Portions derived from Independent JPEG Group (IJG) software,
+// Copyright (C) 1991-1998 Thomas G. Lane. IJG License; see LICENSES/IJG.txt.
+// Pascal translation/adaptation: Nils Haeck (SIMDesign) and Z-framework authors.
 { ****************************************************************************** }
 { * memory Rasterization JPEG support                                          * }
 { ****************************************************************************** }

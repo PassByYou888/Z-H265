@@ -1,13 +1,13 @@
 # Z-H265
 
-> Pure-Pascal H.265/HEVC IRAP codec library with an Annex-B stream Reader/Writer facade, 16x16-CTB intra encoder/decoder, slice-parallel multithreaded encoding, multithreaded slice + frame-batch decoding, and Win64 x64 SIMD kernels. Repository includes the complete Z-framework base and MemoryRaster raster-library dependency closure (`dep\`). License: GPL-3.0-or-later (references FFmpeg HEVC CABAC tables/deblocking and shares GPL helpers from Z-H264).
+> Pure-Pascal H.265/HEVC IRAP codec library with an Annex-B stream Reader/Writer facade, 16x16-CTB intra encoder/decoder, slice-parallel multithreaded encoding, multithreaded slice + frame-batch decoding, and Win64 x64 SIMD kernels. Repository includes the complete Z-framework base and MemoryRaster raster-library dependency closure (`dep\`). License: GPL-3.0-or-later; see THIRD_PARTY_NOTICES.md and LICENSES/ for FFmpeg-derived parts, shared Z-H264 helpers, and bundled third-party components (AGG, pascal_jls, CharLS, JsonDataObjects, mbed TLS Blowfish, IJG JPEG, libwebp, MD5 assembly). No x265 source is included.
 
 ## Summary
 
 - Language: Object Pascal (FPC 3.2.2 / Lazarus and Delphi 13 syntax), pure Pascal codec, no C libraries or external DLLs.
 - Repository layout: `src\` (H.265 codec, 25 files, units named `H265.*`: 16 `.pas` + 3 `.inc` + 3 `.obj` + 3 `.s`), `dep\` (Z-framework base + raster library closure, 305 files, original `Z.*` names; includes 3 shared `Z.h264.Common/Stats/Types` helpers), `demo\` (3 Lazarus/FPC labs + `pmmake.pms` + screenshots), `source-data\` (CodeBuilder config and PRU job/OX2 files).
 - Namespace: `H265.*` for the codec (including `H265.Tables.Data.inc`, `H265.Tables.Idct.inc`, `H265.CabacDec.Data.inc`); `Z.*` kept unchanged in `dep\`. Unit rename was done with PascalUnitRewriteTool (19 unit rules, 0 symbol, 0 custom).
-- License: GPL-3.0-or-later (root `LICENSE`); H.265/HEVC itself is a patent-pool standard, no patent license granted.
+- License: GPL-3.0-or-later (root `LICENSE`); third-party provenance and full license texts in `THIRD_PARTY_NOTICES.md` and `LICENSES/`; H.265/HEVC itself is a patent-pool standard, no patent license granted.
 
 ## Key facts
 
@@ -114,7 +114,7 @@ Dependencies (`dep\`): Z-framework base (`Z.Core`, `Z.PascalStrings`, `Z.UPascal
 - `source-data\codebuilder\Z-H265.code_cfg` — CodeBuilder export config (5 rules).
 - `source-data\pascal-unit-rewriter\job.json` — PRU job spec (19 unit renames: 16 `.pas` + 3 `.inc`).
 - `source-data\pascal-unit-rewriter\Z-H265.OX2`, `Z-H265_Model.OX2` — PRU workspace and execution model.
-- `LICENSE` — GPL-3.0-or-later full text with upstream attribution header.
+- `LICENSE` — GPL-3.0-or-later full text with upstream attribution header; `THIRD_PARTY_NOTICES.md` — third-party provenance/copyright/license inventory; `LICENSES/` — full third-party license texts.
 
 ## Demos / screenshots
 
@@ -146,6 +146,7 @@ Dependencies (`dep\`): Z-framework base (`Z.Core`, `Z.PascalStrings`, `Z.UPascal
 - Z-H264: <https://github.com/PassByYou888/Z-H264>
 - Z-MediaKit: <https://github.com/PassByYou888/Z-MediaKit>
 - FFmpeg: <https://ffmpeg.org/>
+- Third-party notices: `THIRD_PARTY_NOTICES.md` / `LICENSES/`
 
 ## Keywords
 

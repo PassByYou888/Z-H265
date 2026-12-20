@@ -1,3 +1,6 @@
+// Cache arithmetic is copied from CharLS (scan_decoder.hpp).
+// CharLS: Copyright (c) 2007, Jan de Vaan and Victor Derks. BSD-3-Clause.
+// See LICENSES/BSD-3-Clause-CharLS.txt.
 {
   Z.JLS.BitIO - entropy-coded bit stream reader/writer for JPEG-LS.
 

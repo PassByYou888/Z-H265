@@ -1,3 +1,11 @@
+// -----------------------------------------------------------------------------
+// Portions derived from FFmpeg's HEVC implementation.
+// FFmpeg: Copyright (c) 2012-2013 Guillaume Martres, Gildas Cocherel and
+// FFmpeg contributors. FFmpeg is licensed under LGPL-2.1-or-later.
+// See LICENSES/LGPL-2.1.txt and THIRD_PARTY_NOTICES.md.
+// Modified for Z-H265 in 2026 by PassByYou888 (Lao Zhang): Pascal rewrite,
+// intra-IRAP subset, naming and Z-framework integration.
+// -----------------------------------------------------------------------------
 unit H265.Deblock;
 { HEVC deblocking filter for the profile this codec covers: 8-bit 4:2:0,
   intra-only pictures, no PCM blocks and no transquant bypass, so every edge

@@ -1,13 +1,25 @@
 Z-H265
 Copyright (C) 2026 老张 (PassByYou888)
 
-This repository is licensed under the GNU General Public License, version 3 or
-later (GPL-3.0-or-later). The HEVC CABAC normalisation and range tables in
-H265.CabacDec.Data.inc were copied verbatim from FFmpeg's generated tables, and
-the deblocking/residual/parsing code follows FFmpeg's HEVC implementation and
-x265 bitstream conventions; those upstream notices remain in the source files.
-The shared helper units Z.h264.Common/Stats/Types in dep\ come from the
-Z-H264 project, which is GPL-3.0-or-later. See the full license text below.
+The original Z-H265 source code under src\, demo\, source-data\ and the project
+documentation are licensed under the GNU General Public License, version 3 or
+later (GPL-3.0-or-later), except for third-party portions identified in
+THIRD_PARTY_NOTICES.md and LICENSES\. Those third-party portions retain their
+upstream copyrights and licenses; the documented upstream licenses are
+compatible with GPL-3.0-or-later.
+
+In particular, the HEVC CABAC normalisation and range tables in
+src\H265.CabacDec.Data.inc were copied verbatim from FFmpeg's generated tables,
+and several HEVC parsing/filtering/transform units follow FFmpeg's HEVC
+implementation (LGPL-2.1-or-later; see LICENSES\LGPL-2.1.txt). The shared helper
+units dep\Z.h264.Common/Stats/Types come from the Z-H264 project
+(GPL-3.0-or-later). dep\ also contains AGG/AggPasMod, pascal_jls, CharLS-derived
+arithmetic, JsonDataObjects, mbed TLS Blowfish, IJG JPEG, libwebp-derived code
+and MD5 assembly routines; see THIRD_PARTY_NOTICES.md.
+
+No x265 source code is included in this repository; references to x265 describe
+bitstream interoperability and test comparisons only. See the full GPL text
+below.
 
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007

@@ -1,3 +1,5 @@
+// Blowfish F-function ported verbatim from mbed TLS (ARM Limited), Apache-2.0.
+// See LICENSES/Apache-2.0.txt.
 { TBlowfish }
 
 {
