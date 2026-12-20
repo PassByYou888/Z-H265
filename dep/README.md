@@ -15,18 +15,16 @@
 
 ## 目录内容（按用途分组）
 
-| 分组 | 主要内容 | 说明 |
-|---|---|---|
-| 编译开关 | `Z.Define.inc` | 平台、编译器、功能宏；Pascal 单元共用的定义入口 |
-| Z 核心运行时 | `Z.Core.pas` + `Z.Core.*.inc`（20 个）、`Z.FPC.GenericList.pas`、`Z.Instance.Tool.pas` | 基础类型、线程/原子/定时器、通用列表、对象基础类 |
-| 字符串与工具库 | `Z.PascalStrings.pas`、`Z.UPascalStrings.pas`、`Z.UnicodeMixedLib.pas`、`Z.MemoryStream.pas`、`Z.FragmentBuffer.pas`、`Z.HashList.Templet.pas`、`Z.ListEngine.pas`、`Z.TextDataEngine.pas`、`Z.Number.pas`、`Z.Int128.pas`、`Z.Parsing.pas`、`Z.UReplace.pas`、`Z.Expression.pas`、`Z.Cadencer.pas`、`Z.Notify.pas`、`Z.Status.pas`、`Z.Status.Exception_Helper.pas` | 字符串/编码转换、内存流、哈希列表、解析与状态输出 |
-| 几何与数学 | `Z.Geometry2D.pas`、`Z.Geometry3D.pas`、`Z.Geometry.Low.pas`、`Z.Geometry.*.inc`、`Z.Line2D.Templet.pas`、`Z.OpCode.pas`、`Z.BulletMovementEngine.pas`、`Z.Snappy_Pas.pas` | 2D/3D 几何类型与矩形/缩放运算 |
-| 数据与序列化 | `Z.Json.pas`、`Z.Json_*.inc`、`Z.Delphi.JsonDataObjects.pas`、`Z.ZDB2.pas`、`Z.DFE.pas`、`Z.Compress.pas`、`Z.LZ4_Pas.pas` | 运行时配置、压缩与对象流依赖 |
-| 哈希与加密 | `Z.MD5.pas`、`Z.MD5_32.obj`、`Z.MD5_64.obj`、`Z.AES.pas`、`Z.Cipher.pas` + `Z.Cipher.*.inc` | 校验与内部安全依赖 |
-| 共享 H.264 辅助（3 个） | `Z.h264.Common.pas`、`Z.h264.Stats.pas`、`Z.h264.Types.pas` | `H265.Image_LIB` 复用的颜色转换与基础类型；来自 Z-H264，保持原名 |
-| 光栅库（MemoryRaster） | `Z.MemoryRaster.pas`、`Z.MemoryRaster.*.pas/.inc`、`Z.MemoryRaster.JPEG.*`、`Z.MemoryRaster.PNG.*`、`Z.MemoryRaster.WEBP.*`、`Z.JLS.*`、`MemoryRaster_DefaultFont.RES` | 图像容器、缩放、像素格式、PNG/JPEG/WEBP/JPEG-LS 编解码与内置字体 |
-| 矢量渲染（Agg） | `Z.Agg.*.pas/.inc`（约 100 个） | MemoryRaster 的矢量/滤镜/像素格式后端 |
-| 其他被引用单元 | `Z.DrawEngine.pas` 等 | 被光栅库或示例引用的配套单元 |
+- **编译开关**：`Z.Define.inc`；平台、编译器、功能宏；Pascal 单元共用的定义入口
+- **Z 核心运行时**：`Z.Core.pas` + `Z.Core.*.inc`（20 个）、`Z.FPC.GenericList.pas`、`Z.Instance.Tool.pas`；基础类型、线程/原子/定时器、通用列表、对象基础类
+- **字符串与工具库**：`Z.PascalStrings.pas`、`Z.UPascalStrings.pas`、`Z.UnicodeMixedLib.pas`、`Z.MemoryStream.pas`、`Z.FragmentBuffer.pas`、`Z.HashList.Templet.pas`、`Z.ListEngine.pas`、`Z.TextDataEngine.pas`、`Z.Number.pas`、`Z.Int128.pas`、`Z.Parsing.pas`、`Z.UReplace.pas`、`Z.Expression.pas`、`Z.Cadencer.pas`、`Z.Notify.pas`、`Z.Status.pas`、`Z.Status.Exception_Helper.pas`；字符串/编码转换、内存流、哈希列表、解析与状态输出
+- **几何与数学**：`Z.Geometry2D.pas`、`Z.Geometry3D.pas`、`Z.Geometry.Low.pas`、`Z.Geometry.*.inc`、`Z.Line2D.Templet.pas`、`Z.OpCode.pas`、`Z.BulletMovementEngine.pas`、`Z.Snappy_Pas.pas`；2D/3D 几何类型与矩形/缩放运算
+- **数据与序列化**：`Z.Json.pas`、`Z.Json_*.inc`、`Z.Delphi.JsonDataObjects.pas`、`Z.ZDB2.pas`、`Z.DFE.pas`、`Z.Compress.pas`、`Z.LZ4_Pas.pas`；运行时配置、压缩与对象流依赖
+- **哈希与加密**：`Z.MD5.pas`、`Z.MD5_32.obj`、`Z.MD5_64.obj`、`Z.AES.pas`、`Z.Cipher.pas` + `Z.Cipher.*.inc`；校验与内部安全依赖
+- **共享 H.264 辅助（3 个）**：`Z.h264.Common.pas`、`Z.h264.Stats.pas`、`Z.h264.Types.pas`；`H265.Image_LIB` 复用的颜色转换与基础类型；来自 Z-H264，保持原名
+- **光栅库（MemoryRaster）**：`Z.MemoryRaster.pas`、`Z.MemoryRaster.*.pas/.inc`、`Z.MemoryRaster.JPEG.*`、`Z.MemoryRaster.PNG.*`、`Z.MemoryRaster.WEBP.*`、`Z.JLS.*`、`MemoryRaster_DefaultFont.RES`；图像容器、缩放、像素格式、PNG/JPEG/WEBP/JPEG-LS 编解码与内置字体
+- **矢量渲染（Agg）**：`Z.Agg.*.pas/.inc`（约 100 个）；MemoryRaster 的矢量/滤镜/像素格式后端
+- **其他被引用单元**：`Z.DrawEngine.pas` 等；被光栅库或示例引用的配套单元
 
 > 说明：`dep\` 是 H.265 的依赖闭包快照，不含 `src\` 里提供的 `H265.*` 编解码单元，也不含 `Z.DrawEngine.H265.pas` 显示桥；`Z.h264.*` 的 3 个文件只作为共享颜色转换/统计/类型的编译依赖保留，不是 H.264 编解码器。
 
