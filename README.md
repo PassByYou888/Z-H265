@@ -25,21 +25,11 @@
 
 ## 依赖与仓库结构
 
-```text
-Z-H265/
-├─ src\        H.265 本体（25 个文件）：16 个 .pas、3 个 .inc、
-│              3 个 Win64 COFF .obj、3 个 GNU as .s
-├─ dep\        依赖闭包（305 个文件）：197 个 .pas、105 个 .inc、
-│              2 个 .obj、1 个 MemoryRaster_DefaultFont.RES
-├─ demo\       三台 Lazarus/FPC 实验台 + pmmake.pms + screenshots\
-├─ source-data\ CodeBuilder 配置、PRU 任务单与 OX2 工作区/执行模型
-├─ README.md / README_en.md
-├─ llms.txt
-├─ LICENSE     GPL-3.0-or-later 全文与上游归属说明
-├─ THIRD_PARTY_NOTICES.md  第三方来源、版权与许可清单
-├─ LICENSES/   第三方许可全文（LGPL/MIT/BSD/Apache/IJG/AGG）
-└─ .gitignore
-```
+- `src\` —— H.265 本体（25 个文件）：16 个 `.pas`、3 个 `.inc`、3 个 Win64 COFF `.obj`、3 个 GNU as `.s`。
+- `dep\` —— 依赖闭包（305 个文件）：197 个 `.pas`、105 个 `.inc`、2 个 `.obj`、1 个 `MemoryRaster_DefaultFont.RES`。
+- `demo\` —— 三台 Lazarus/FPC 实验台、`pmmake.pms` 与 `screenshots\` 截图目录。
+- `source-data\` —— CodeBuilder 配置、PRU 任务单与 OX2 工作区/执行模型。
+- 根目录 —— `README.md`、`README_en.md`、`llms.txt`、`LICENSE`（GPL-3.0-or-later 全文与上游归属说明）、`THIRD_PARTY_NOTICES.md`（第三方来源、版权与许可清单）、`LICENSES/`（第三方许可全文：LGPL/MIT/BSD/Apache/IJG/AGG）、`.gitignore`。
 
 **为什么需要 `dep\`**：`src\` 的 Reader / Writer 直接面对 `TMRaster` 与 `TPlanarImage`，依赖 `Z.MemoryRaster` 光栅库做图像读写与缩放；光栅库又依赖 `Z.Core`、`Z.PascalStrings`、`Z.UnicodeMixedLib`、`Z.MemoryStream`、`Z.Geometry2D/3D`、`Z.Status`、`Z.Agg` 等 Z 系基础单元。`H265.Image_LIB` 的 YV12 / Raster 转换还复用了共享的 `Z.h264.Common`（并传递引用 `Z.h264.Stats` / `Z.h264.Types`），所以 `dep\` 内保留这 3 个 `Z.h264.*` 原文件，不重命名、不重复造轮子。`dep\` 是按编译期真实引用关系（`uses` + `{$I}` + `{$L}` + `{$RESOURCE}`）算出的传递闭包，包含全部 `.inc`、MD5 对象文件与内置字体资源（`Z.MemoryRaster.Font.inc` 通过 `{$RESOURCE}` 引用）。详见 [`dep/README.md`](dep/README.md)。
 
@@ -129,13 +119,11 @@ demo\Binary\_001_H265_ReaderWriterLab.exe -auto
 
 > 本仓库已尽力核对来源、补齐第三方归属并披露已知问题，但**作者不是律师，以下内容不是法律意见，也不构成“权利无瑕疵”担保**。是否采用、是否能用于你的场景，请根据用途（个人 / 内部使用 / 开源发布 / 闭源商业软件 / 应用商店 / 硬件产品）、分发地区和是否需要修改闭源，自行判断或咨询专业律师。
 
-| 风险项 | 仓库现状（如实说明） | 你需要自行评估 / 处理 |
-|---|---|---|
-| GPL-3.0-or-later 义务 | 仓库整体按 GPLv3-or-later 发布；`src\` 含 FFmpeg 派生部分，`dep\` 含 GPL/LGPL/第三方组件 | 分发源码、修改版或二进制（含静态链接到你的程序）时，通常需要按 GPLv3 提供完整对应源码、保留版权与许可声明并标明修改；不能把本仓库直接改成 MIT 或闭源专有许可。若计划闭源分发，请先评估是否接受 GPL 传染性，或另行重写/替换受限部分 |
-| 第三方组件许可 | FFmpeg 派生（LGPL-2.1-or-later）、Z-H264（GPL-3.0-or-later）、AGG 2.4、MIT、BSD-3-Clause、Apache-2.0、IJG、LGPL-3.0-or-later 等，清单见 `THIRD_PARTY_NOTICES.md` | 分发时保留 `THIRD_PARTY_NOTICES.md` 与 `LICENSES\` 全文及源文件版权头；若修改第三方文件，按对应许可要求保留修改说明。不同组件义务不同，请逐项核对 |
-| **尚未完全核实的来源（诚实提示）** | ① 内置默认位图字体资源 `dep\MemoryRaster_DefaultFont.RES` 等由 `X:\zAI\FontBuild` 小字体缓存生成，仓库未记录原字体名称与许可；② `dep\Z.Cipher.imp_TSerpent.inc` 注释称参考 Anderson/Biham/Knudsen 的 Serpent 官方实现，但源文件没有单独许可文本（MARS/Twofish 同类问题也建议复核） | 这两项**尚未清零**。商业发布前建议：补查原字体与参考实现许可、替换为许可明确的自制字体/独立实现，或交由律师评估风险。若你的用途要求授权链条完全可证，请不要直接使用这些文件 |
-| HEVC 专利 | H.265/HEVC 不是免版税标准；仓库未做专利检索/FTO，也不授予任何专利许可（Access Advance、Via LA 等专利池与独立专利权人可能主张专利） | 商业分发编码器/解码器（尤其应用商店、硬件或收费产品）前，请自行做专利检索或咨询专利律师；需要免版税替代时考虑其他编解码方案 |
-| 无担保与责任限制 | 按“现状”提供，不提供明示或暗示担保；详见 `LICENSE` | 自行编译并验证实际场景、平台、码流兼容性与性能；自行承担使用与分发风险 |
+- **GPL-3.0-or-later 义务**：仓库整体按 GPLv3-or-later 发布；`src\` 含 FFmpeg 派生部分，`dep\` 含 GPL/LGPL/第三方组件。分发源码、修改版或二进制（含静态链接到你的程序）时，通常需要按 GPLv3 提供完整对应源码、保留版权与许可声明并标明修改；不能把本仓库直接改成 MIT 或闭源专有许可。若计划闭源分发，请先评估是否接受 GPL 传染性，或另行重写/替换受限部分。
+- **第三方组件许可**：FFmpeg 派生（LGPL-2.1-or-later）、Z-H264（GPL-3.0-or-later）、AGG 2.4、MIT、BSD-3-Clause、Apache-2.0、IJG、LGPL-3.0-or-later 等，清单见 `THIRD_PARTY_NOTICES.md`。分发时保留 `THIRD_PARTY_NOTICES.md` 与 `LICENSES\` 全文及源文件版权头；若修改第三方文件，按对应许可要求保留修改说明。不同组件义务不同，请逐项核对。
+- **尚未完全核实的来源（诚实提示）**：① 内置默认位图字体资源 `dep\MemoryRaster_DefaultFont.RES` 等由内部字体缓存构建流程生成，仓库未记录原字体名称与许可；② `dep\Z.Cipher.imp_TSerpent.inc` 注释称参考 Anderson/Biham/Knudsen 的 Serpent 官方实现，但源文件没有单独许可文本（MARS/Twofish 同类问题也建议复核）。这两项**尚未清零**。商业发布前建议：补查原字体与参考实现许可、替换为许可明确的自制字体/独立实现，或交由律师评估风险。若你的用途要求授权链条完全可证，请不要直接使用这些文件。
+- **HEVC 专利**：H.265/HEVC 不是免版税标准；仓库未做专利检索/FTO，也不授予任何专利许可（Access Advance、Via LA 等专利池与独立专利权人可能主张专利）。商业分发编码器/解码器（尤其应用商店、硬件或收费产品）前，请自行做专利检索或咨询专利律师；需要免版税替代时考虑其他编解码方案。
+- **无担保与责任限制**：按“现状”提供，不提供明示或暗示担保；详见 `LICENSE`。自行编译并验证实际场景、平台、码流兼容性与性能；自行承担使用与分发风险。
 
 **快速自评**：① 你会分发源码或二进制吗？→ 先准备 GPLv3 对应源码与第三方声明。② 你要闭源/静态链接吗？→ 先确认能否接受 GPLv3 与 LGPL 义务。③ 你是商业/应用商店/硬件分发吗？→ 先评估 HEVC 专利，并处理上方两项“尚未完全核实”的来源。④ 不接受上述任一风险？→ 请不要使用或分发本仓库，或先完成替换/授权后再用。
 
