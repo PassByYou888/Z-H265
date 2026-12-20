@@ -1,0 +1,152 @@
+# Z-H265
+
+> Pure-Pascal H.265/HEVC IRAP codec library with an Annex-B stream Reader/Writer facade, 16x16-CTB intra encoder/decoder, slice-parallel multithreaded encoding, multithreaded slice + frame-batch decoding, and Win64 x64 SIMD kernels. Repository includes the complete Z-framework base and MemoryRaster raster-library dependency closure (`dep\`). License: GPL-3.0-or-later (references FFmpeg HEVC CABAC tables/deblocking and shares GPL helpers from Z-H264).
+
+## Summary
+
+- Language: Object Pascal (FPC 3.2.2 / Lazarus and Delphi 13 syntax), pure Pascal codec, no C libraries or external DLLs.
+- Repository layout: `src\` (H.265 codec, 25 files, units named `H265.*`: 16 `.pas` + 3 `.inc` + 3 `.obj` + 3 `.s`), `dep\` (Z-framework base + raster library closure, 305 files, original `Z.*` names; includes 3 shared `Z.h264.Common/Stats/Types` helpers), `demo\` (3 Lazarus/FPC labs + `pmmake.pms` + screenshots), `source-data\` (CodeBuilder config and PRU job/OX2 files).
+- Namespace: `H265.*` for the codec (including `H265.Tables.Data.inc`, `H265.Tables.Idct.inc`, `H265.CabacDec.Data.inc`); `Z.*` kept unchanged in `dep\`. Unit rename was done with PascalUnitRewriteTool (19 unit rules, 0 symbol, 0 custom).
+- License: GPL-3.0-or-later (root `LICENSE`); H.265/HEVC itself is a patent-pool standard, no patent license granted.
+
+## Key facts
+
+- Codec scope: H.265/HEVC intra-IRAP subset, 8-bit 4:2:0, 16x16 coding tree block with one CU per CTB, one luma 16x16 transform and 8x8 Cb/Cr blocks, CABAC, planar luma intra prediction (decoder also handles DC and all 33 angular modes); the Writer emits one independent IRAP access unit per frame (VPS+SPS+PPS+slice, NAL type 19/20/21 selectable). No P/B-frame encoding, no Main/Main10, no 10-bit, no 4:2:2/4:4:4, no tiles/WPP, no conformance-window cropping.
+- Core APIs:
+  - `TH265_Writer` (`H265.Writer.pas`): `Create(FileName)` / `Create(Stream)`; `OpenH265Codec(Width, Height, PSF, QParam = 26)` or `OpenH265Codec(Width, Height, PSF, gop, bFrame, QParam)`; `EncodeRaster(TMRaster [, var Updated: Integer])`; `Flush` finishes writing and releases the encoder; `CloseCodec`; properties `QParam`, `LoopFilterEnabled`, `DeblockingBetaOffsetDiv2`, `DeblockingTcOffsetDiv2`, `CbQpOffset`, `CrQpOffset`, `PpsInitQpMinus26`, `KeyPictureNalType`, `ThreadCount` (1..64), `MultithreadEnabled`, `AutoThreads`, `Gop` (reported/effective 1), `BFrameSupported` (False), `EncodeNum`, `FrameIndex`, `Size`, `Opened`, `LastError`, `LastWidth`, `LastHeight`, `LastPSF`.
+  - `TH265_Reader` (`H265.Reader.pas`): `Create(VideoSource)`; `OpenVideo`; `OpenStream`; `Opened`, `LastError`, `StreamWidth`, `StreamHeight`, `KeyFrameCount`, `FrameRate`, `PSF_From_Stream`, `SpsInfo`, `PpsInfo`, `Decoded_Image`, `Decoded_Raster`; `NextFrame`; `ReadFrame(TMRaster, CopyBoolean)`; `SeekFrame(Index)`; `Seek(Seconds)`; `Frame_Is_KeyFrame(Index)`; `Frame_NalType(Index)`; `ResetFit(Width, Height)`; `DecoderLoopFilterEnabled`, `DecoderDeblockOverride`, `DecoderBetaOffsetDiv2`, `DecoderTcOffsetDiv2`, `DecoderThreadCount` (1..64, default 1), `DecoderMultithreadEnabled` (default False).
+  - Low-level codec: `TH265Encoder` (`H265.Encoder.pas`), `TH265Decoder` (`H265.Decoder.pas`), `TH265FrameEntry` / `TSpsInfo` / `TPpsInfo` / `TPlanarImage` (`H265.Types.pas`, `H265.Params.pas`).
+- Build paths: add `src\` and `dep\` to unit search path (`-Fu`, Lazarus `OtherUnitFiles`, Delphi `-U`); include directives are source-relative (`{$I ..\dep\Z.Define.inc}`, `{$I H265.Tables.Data.inc}`, `{$I Z.Define.inc}`).
+- SIMD platform switch: `H265.Simd.pas` defines `H265_X64_ASM` only on `MSWINDOWS` + `CPUX64` (FPC `CPUX86_64`) and links `h265_simd_x64.obj`, `h265_deblock_x64.obj`, `h265_xform_avx2.obj`; define `H265_NO_ASM` to force pure Pascal; runtime env `H265_SIMD_FORCE_PASCAL=1` / per-family `NO_*` switches do A/B. SIMD `.obj` are Win64 COFF and cannot link on other targets.
+- Size: `src\` 16 Pascal units / 8,788 lines + 3 includes + 3 asm + 3 obj; `dep\` 305 files (197 `.pas`, 105 `.inc`, 2 `.obj`, 1 `.RES`); 3 demos.
+
+## Capabilities
+
+- Annex-B `.h265` / `.hevc` elementary stream writing to file or `TCore_Stream`; Raster (`TMRaster`) input, automatic Fit resize and YV12 conversion.
+- Intra IRAP encoder: constant QP 0..51; SPS VUI frame timing from PSF; key picture NAL type `IDR_W_RADL` (19), `IDR_N_LP` (20), `CRA_NUT` (21); in-loop deblocking with beta/tc div2 offsets; Cb/Cr QP offsets; `PpsInitQpMinus26`; coded geometry minimum 16x16 and multiples of 16.
+- Slice-parallel encoder multithreading: `ThreadCount` 1..64, `MultithreadEnabled`, `AutoThreads` adaptive pool; picture split into band slice segments each with its own slice header/CABAC stream/terminate bin; single-thread output remains bit-identical.
+- Annex-B stream indexing by access unit with per-AU VPS/SPS/PPS snapshots; decode IRAP pictures (single or multiple slice segments); in-loop deblocking; seek by frame index or time; key-frame and NAL type queries; Fit scaling; copy or zero-copy raster read.
+- Multithreaded decoder: slice-level parallelism on a persistent worker pool plus frame-batch parallel decoding and `DeblockPictureMT`, bit-identical output to single-thread mode.
+- Win64 x64 SIMD kernels for transform/residual/deblock/intra prediction etc. (3 COFF objects, assembly sources included).
+- Three Lazarus/FPC LCL labs with unattended `-auto` self-tests and screenshots.
+
+## Quick start
+
+```pascal
+uses SysUtils, Z.MemoryRaster, H265.Writer, H265.Reader;
+
+var
+  W: TH265_Writer;
+  Rd: TH265_Reader;
+  Raster: TMRaster;
+begin
+  W := TH265_Writer.Create('out.h265');
+  try
+    W.QParam := 26;
+    W.ThreadCount := 4;
+    if W.OpenH265Codec(320, 240, 30, W.QParam) then
+      begin
+        // W.EncodeRaster(Raster); for each 320x240 source frame
+        W.Flush;
+      end;
+  finally
+    W.Free;
+  end;
+
+  Rd := TH265_Reader.Create('out.h265');
+  try
+    Rd.DecoderThreadCount := 4;
+    Rd.DecoderMultithreadEnabled := True;
+    if Rd.Opened then
+      while Rd.NextFrame do
+        if Rd.ReadFrame(Raster, True) then
+          begin
+            // use decoded Raster
+          end;
+  finally
+    Rd.Free;
+  end;
+end;
+```
+
+Build demos:
+
+```bat
+pmmake demo\pmmake.pms --build --mode=Release
+demo\Binary\_001_H265_ReaderWriterLab.exe -auto
+demo\Binary\_002_H265_EncoderLab.exe -auto
+demo\Binary\_003_H265_DecoderLab.exe -auto
+```
+
+## API / unit map
+
+Facade / I/O:
+- `H265.Reader.pas` — `TH265_Reader`, `TH265FrameEntry` (access-unit index, decode, seek, fit, multithread/batch pool)
+- `H265.Writer.pas` — `TH265_Writer` (Annex-B writer facade, parameter surface, Flush)
+
+Encoder:
+- `H265.Encoder.pas` — `TH265Encoder`, `EncodeIDR`, slice-parallel worker orchestration
+- `H265.IntraPred.pas` — intra reference derivation and planar/DC/33-angular prediction
+- `H265.Transform.pas`, `H265.Tables.pas` (+ `.Data.inc`, `.Idct.inc`) — integer transforms, quantization, scan/IDCT tables
+- `H265.Residual.pas` — residual coefficient CABAC syntax coding/parsing
+- `H265.CABAC.pas` (+ `H265.CabacDec.Data.inc`) — CABAC arithmetic encoder/decoder, context init, lookup tables
+- `H265.BitStream.pas` — bit reader/writer, Exp-Golomb, RBSP emulation prevention
+- `H265.Params.pas` — VPS/SPS/PPS and slice header writing/parsing
+
+Decoder:
+- `H265.Decoder.pas` — `TH265Decoder` main decode loop, per-picture slice jobs, persistent worker pool, batch stats
+- `H265.Deblock.pas` — HEVC in-loop deblocking filter, serial and `DeblockPictureMT`
+- `H265.InterPred.pas` — integer-pel motion compensation helpers
+- `H265.Image_LIB.pas` — `TPlanarImage` ↔ `TMRaster` bridge via shared `Z.h264.Common`
+
+Shared / SIMD:
+- `H265.Types.pas` — `TPlanarImage`, `TPlane`, constants
+- `H265.Simd.pas` — Win64 x64 SIMD dispatch with pure-Pascal fallback
+
+Dependencies (`dep\`): Z-framework base (`Z.Core`, `Z.PascalStrings`, `Z.UPascalStrings`, `Z.UnicodeMixedLib`, `Z.MemoryStream`, `Z.Geometry2D/3D`, `Z.Status`, `Z.Json`, `Z.ZDB2`, `Z.Cipher`, `Z.AES`, `Z.MD5` + `.obj`, `Z.Define.inc`), raster library (`Z.MemoryRaster` + PNG/JPEG/WEBP/JPEG-LS units, `Z.Agg.*` vector backend, `MemoryRaster_DefaultFont.RES` font resource), and 3 shared helpers `Z.h264.Common`, `Z.h264.Stats`, `Z.h264.Types`. See `dep\README.md`.
+
+## Repository index
+
+- `README.md` / `README_en.md` — Chinese / English documentation, dependency explanation, build steps, license, screenshot gallery at the end.
+- `dep\README.md` / `dep\README_en.md` — dependency closure contents and compiler path configuration.
+- `demo\README.md` / `demo\README_en.md` — demo catalogue, build/run commands, screenshot links.
+- `source-data\README.md` / `source-data\README_en.md` — build and rename inputs, original paths, rerun preconditions.
+- `source-data\codebuilder\Z-H265.code_cfg` — CodeBuilder export config (5 rules).
+- `source-data\pascal-unit-rewriter\job.json` — PRU job spec (19 unit renames: 16 `.pas` + 3 `.inc`).
+- `source-data\pascal-unit-rewriter\Z-H265.OX2`, `Z-H265_Model.OX2` — PRU workspace and execution model.
+- `LICENSE` — GPL-3.0-or-later full text with upstream attribution header.
+
+## Demos / screenshots
+
+- `demo\_001_H265_ReaderWriterLab` — reader/writer workbench (record 120 synthetic IDR frames, play/pause, open `.h265`, prev/next frame, Fit, 55 checks).
+- `demo\_002_H265_EncoderLab` — encoder parameter lab (size/FPS/frames/QP/PPS init/Cb/Cr offsets/deblock beta/tc/key NAL/loop filter/threads, decode + PSNR verify, 153 checks).
+- `demo\_003_H265_DecoderLab` — decoder parameter lab (generate sample, frame stepping, decode loop filter/beta/tc overrides/seek/copy/batch multithread options, 25 checks).
+- Screenshots: `demo\screenshots\_001_H265_ReaderWriterLab.jpg`, `_002_H265_EncoderLab.jpg`, `_003_H265_DecoderLab.jpg` (quality-50 JPG converted with MemoryRaster); embedded with captions at the end of root README.md / README_en.md.
+
+## Verification
+
+- FPC 3.2.2 (Windows x64, Lazarus Release): `pmmake demo\pmmake.pms --build --mode=Release` baseline 3/3 builds OK; after PRU rename of 19 files (16 `.pas` + 3 `.inc`) and demo `uses` updates, rebuild 3/3 OK; `pmmake` idempotent (`corrected=0 kept=3`).
+- Demo `-auto` self-tests: `_001` 55 PASS / 0 FAIL, `_002` 153 PASS / 0 FAIL, `_003` 25 PASS / 0 FAIL; all exit code 0.
+- PRU rename: 16 `Z.h265.*.pas` → `H265.*.pas` plus 3 includes → `H265.*.inc`; 3 demo form uses clauses updated by PRP; no old `Z.h265.` identifiers remain in `src\` / `demo\` sources. PRP touched 2 unrelated `dep\` files; both restored from pre-rename backup and verified byte-identical.
+- Delphi 13 Win64 was not re-checked with `dcc64` on this exported snapshot.
+
+## Limits
+
+- Intra-IRAP subset only: no inter P/B-picture encoding, no Main/Main10 profile, no 10-bit, no 4:2:2/4:4:4, no tiles/WPP, no PCM/transquant bypass, no conformance-window cropping; coded width/height must be multiples of 16.
+- Encoder is pure Pascal (plus Win64 x64 SIMD kernels) and slower than x265; high resolution / high frame rate requires benchmarking.
+- x64 SIMD `.obj` are Win64 COFF; non-Win64 targets must not link them (pure-Pascal path is automatic or via `H265_NO_ASM`).
+- Non-Win64 platforms (Linux/macOS/ARM/mobile) and Delphi use are not tested on this repository snapshot.
+- No MP4/MKV muxing, no audio, no network/streaming protocol, no general-purpose media player.
+- H.265/HEVC patent licensing is separate from GPLv3; no FTO analysis or patent license provided.
+- `dep\` is a fixed dependency closure snapshot, not a general Z-framework SDK; modifying it is not recommended.
+
+## Related projects
+
+- Z-PasMake (pmmake): <https://github.com/PassByYou888/Z-PasMake>
+- Z-H264: <https://github.com/PassByYou888/Z-H264>
+- Z-MediaKit: <https://github.com/PassByYou888/Z-MediaKit>
+- FFmpeg: <https://ffmpeg.org/>
+
+## Keywords
+
+H.265, HEVC, IRAP, IDR, CRA, Annex-B, encoder, decoder, CABAC, intra prediction, pure Pascal, Object Pascal, FPC, Lazarus, Delphi, SIMD, x64, multithreading, slice-parallel, frame-batch decoding, Z-H265, Z framework, MemoryRaster, GPLv3
