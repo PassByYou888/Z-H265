@@ -25,21 +25,11 @@ If you need to decode ordinary Internet video (HEVC Main/Main10, B-frames, P-fra
 
 ## Dependencies and repository layout
 
-```text
-Z-H265/
-├─ src\        H.265 codec (25 files): 16 .pas, 3 .inc,
-│              3 Win64 COFF .obj, 3 GNU as .s
-├─ dep\        Dependency closure (305 files): 197 .pas, 105 .inc,
-│              2 .obj, 1 MemoryRaster_DefaultFont.RES
-├─ demo\       Three Lazarus/FPC labs + pmmake.pms + screenshots\
-├─ source-data\ CodeBuilder config, PRU job spec, OX2 workspace/model
-├─ README.md / README_en.md
-├─ llms.txt
-├─ LICENSE     Full GPL-3.0-or-later text and upstream attribution notes
-├─ THIRD_PARTY_NOTICES.md  Third-party provenance, copyright and license list
-├─ LICENSES/   Third-party license texts (LGPL/MIT/BSD/Apache/IJG/AGG)
-└─ .gitignore
-```
+- `src\` — H.265 codec (25 files): 16 `.pas`, 3 `.inc`, 3 Win64 COFF `.obj`, 3 GNU as `.s`.
+- `dep\` — Dependency closure (305 files): 197 `.pas`, 105 `.inc`, 2 `.obj`, 1 `MemoryRaster_DefaultFont.RES`.
+- `demo\` — Three Lazarus/FPC labs, `pmmake.pms`, and the `screenshots\` folder.
+- `source-data\` — CodeBuilder config, PRU job spec, OX2 workspace/model.
+- Root files — `README.md`, `README_en.md`, `llms.txt`, `LICENSE` (full GPL-3.0-or-later text and upstream attribution notes), `THIRD_PARTY_NOTICES.md` (third-party provenance, copyright and license list), `LICENSES/` (third-party license texts: LGPL/MIT/BSD/Apache/IJG/AGG), `.gitignore`.
 
 **Why `dep\` is required**: the Reader / Writer in `src\` work directly with `TMRaster` and `TPlanarImage`, so they depend on the `Z.MemoryRaster` raster library for image access and scaling; the raster library in turn depends on `Z.Core`, `Z.PascalStrings`, `Z.UnicodeMixedLib`, `Z.MemoryStream`, `Z.Geometry2D/3D`, `Z.Status`, `Z.Agg`, and other Z-framework base units. `H265.Image_LIB` also reuses the shared `Z.h264.Common` colour conversion (which transitively references `Z.h264.Stats` / `Z.h264.Types`), so those 3 original `Z.h264.*` files stay in `dep\` unchanged instead of being duplicated. `dep\` is computed from real compile-time references (`uses` + `{$I}` + `{$L}` + `{$RESOURCE}`) and includes all `.inc` files, the MD5 object files, and the built-in font resource referenced by `{$RESOURCE}` in `Z.MemoryRaster.Font.inc`. See [`dep/README_en.md`](dep/README_en.md).
 
@@ -129,13 +119,11 @@ The repository currently contains 3 Lazarus `.lpr` projects, so `demo\pmmake.pms
 
 > The repository has made a good-faith effort to audit provenance, add third-party notices, and disclose known gaps, but **the author is not a lawyer; this is not legal advice and is not a warranty that all rights are cleared**. Decide whether it fits your use case (personal / internal / open-source / closed-source commercial / app store / hardware), distribution region, and whether you need to keep modifications closed, or consult a qualified lawyer.
 
-| Risk item | Current status (stated honestly) | What you must assess / handle |
-|---|---|---|
-| GPL-3.0-or-later obligations | The repository is released as GPLv3-or-later; `src\` contains FFmpeg-derived parts and `dep\` contains GPL/LGPL/third-party components | If you distribute source, modified versions, or binaries (including statically linked into your program), GPLv3 generally requires providing complete corresponding source, retaining copyright/license notices, and marking changes; you cannot simply relicense this repository as MIT or closed-source proprietary. For closed-source distribution, first assess whether GPL copyleft is acceptable, or rewrite/replace the constrained parts |
-| Third-party licenses | FFmpeg-derived (LGPL-2.1-or-later), Z-H264 (GPL-3.0-or-later), AGG 2.4, MIT, BSD-3-Clause, Apache-2.0, IJG, LGPL-3.0-or-later, etc.; see `THIRD_PARTY_NOTICES.md` | Keep `THIRD_PARTY_NOTICES.md`, `LICENSES\`, and source copyright headers when distributing; if you modify third-party files, preserve modification notices as required. Each component has different duties — review them item by item |
-| **Not fully verified (honest disclosure)** | (1) The bundled default bitmap font resource (`dep\MemoryRaster_DefaultFont.RES`, etc.) was generated from the `X:\zAI\FontBuild` small-font cache, and the original font name/license is not recorded; (2) comments in `dep\Z.Cipher.imp_TSerpent.inc` say the S-box/data path follows Anderson/Biham/Knudsen's Serpent reference code, but no standalone license text is present (MARS/Twofish should also be re-checked) | These two items are **not cleared**. Before commercial release, verify the font/reference-code licenses, replace them with clearly licensed self-made assets/independent implementations, or obtain legal advice. If your use case requires a fully provable chain of title, do not ship these files as-is |
-| HEVC patents | H.265/HEVC is not royalty-free; no patent search/FTO was performed and no patent license is granted (patent pools such as Access Advance and Via LA, and independent owners, may hold patents) | Before commercial distribution of an encoder/decoder (especially app-store, hardware, or paid products), perform a patent search or consult a patent lawyer; consider royalty-free alternatives if needed |
-| No warranty / liability | Provided “as is”, without express or implied warranty; see `LICENSE` | Compile and verify actual use cases, platforms, bitstream compatibility, and performance yourself; you bear the use and distribution risk |
+- **GPL-3.0-or-later obligations**: the repository is released as GPLv3-or-later; `src\` contains FFmpeg-derived parts and `dep\` contains GPL/LGPL/third-party components. If you distribute source, modified versions, or binaries (including statically linked into your program), GPLv3 generally requires providing complete corresponding source, retaining copyright/license notices, and marking changes; you cannot simply relicense this repository as MIT or closed-source proprietary. For closed-source distribution, first assess whether GPL copyleft is acceptable, or rewrite/replace the constrained parts.
+- **Third-party licenses**: FFmpeg-derived (LGPL-2.1-or-later), Z-H264 (GPL-3.0-or-later), AGG 2.4, MIT, BSD-3-Clause, Apache-2.0, IJG, LGPL-3.0-or-later, etc.; see `THIRD_PARTY_NOTICES.md`. Keep `THIRD_PARTY_NOTICES.md`, `LICENSES\`, and source copyright headers when distributing; if you modify third-party files, preserve modification notices as required. Each component has different duties — review them item by item.
+- **Not fully verified (honest disclosure)**: (1) the bundled default bitmap font resource (`dep\MemoryRaster_DefaultFont.RES`, etc.) was generated by an internal font-cache build pipeline, and the original font name/license is not recorded; (2) comments in `dep\Z.Cipher.imp_TSerpent.inc` say the S-box/data path follows Anderson/Biham/Knudsen's Serpent reference code, but no standalone license text is present (MARS/Twofish should also be re-checked). These two items are **not cleared**. Before commercial release, verify the font/reference-code licenses, replace them with clearly licensed self-made assets/independent implementations, or obtain legal advice. If your use case requires a fully provable chain of title, do not ship these files as-is.
+- **HEVC patents**: H.265/HEVC is not royalty-free; no patent search/FTO was performed and no patent license is granted (patent pools such as Access Advance and Via LA, and independent owners, may hold patents). Before commercial distribution of an encoder/decoder (especially app-store, hardware, or paid products), perform a patent search or consult a patent lawyer; consider royalty-free alternatives if needed.
+- **No warranty / liability**: provided “as is”, without express or implied warranty; see `LICENSE`. Compile and verify actual use cases, platforms, bitstream compatibility, and performance yourself; you bear the use and distribution risk.
 
 **Quick self-check**: (1) Will you distribute source or binaries? → Prepare GPLv3 corresponding source and third-party notices first. (2) Do you need closed-source/static linking? → Confirm you can meet GPLv3/LGPL duties. (3) Is it commercial, app-store, or hardware distribution? → Assess HEVC patents and resolve the two “not fully verified” items above. (4) Not willing to accept any of these risks? → Do not use or distribute this repository until you have replaced or licensed the relevant parts.
 
