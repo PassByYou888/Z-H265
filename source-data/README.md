@@ -6,12 +6,10 @@
 
 ## 文件清单
 
-| 文件 | 作用 |
-|---|---|
-| `codebuilder\Z-H265.code_cfg` | CodeBuilder（SourceCodeBuilderTool）导出配置：5 条规则把母体 H.265 目录导出到 `src\`（排除 `Z.DrawEngine.H265.pas` 显示桥），把 Z 系基础、光栅库闭包及 3 个共享 `Z.h264.*` 辅助单元导出到 `dep\`（`X:\Render` 216 项、`X:\` 86 项、`X:\h264` 3 项），把 Lazarus 实验台导出到 `demo\`，并清洗 `Z.Define.inc` |
-| `pascal-unit-rewriter\job.json` | PascalRewriteModelCli 的 `pascal-unit-rewrite/v1` 任务单：19 条 Unit 规则，把 `src\` 的 `Z.h265.*`（16 个 `.pas` + 3 个 `.inc`：`CabacDec.Data.inc`、`Tables.Data.inc`、`Tables.Idct.inc`）改名为 `H265.*`，0 条 Symbol / 0 条 Custom |
-| `pascal-unit-rewriter\Z-H265.OX2` | 由任务单生成的工作区（五流：Define / Unit / Pattern / Custom / Cfg），可用 PRP 的 GUI 建模器打开查看 |
-| `pascal-unit-rewriter\Z-H265_Model.OX2` | 由任务单生成的 PRP 执行模型（三流：Unit / Pattern / Custom），供 `PRP.exe -M:<model> -D:<目录>` 使用 |
+- **`codebuilder\Z-H265.code_cfg`** — CodeBuilder（SourceCodeBuilderTool）导出配置：5 条规则把母体 H.265 目录导出到 `src\`（排除 `Z.DrawEngine.H265.pas` 显示桥），把 Z 系基础、光栅库闭包及 3 个共享 `Z.h264.*` 辅助单元导出到 `dep\`（`X:\Render` 216 项、`X:\` 86 项、`X:\h264` 3 项），把 Lazarus 实验台导出到 `demo\`，并清洗 `Z.Define.inc`
+- **`pascal-unit-rewriter\job.json`** — PascalRewriteModelCli 的 `pascal-unit-rewrite/v1` 任务单：19 条 Unit 规则，把 `src\` 的 `Z.h265.*`（16 个 `.pas` + 3 个 `.inc`：`CabacDec.Data.inc`、`Tables.Data.inc`、`Tables.Idct.inc`）改名为 `H265.*`，0 条 Symbol / 0 条 Custom
+- **`pascal-unit-rewriter\Z-H265.OX2`** — 由任务单生成的工作区（五流：Define / Unit / Pattern / Custom / Cfg），可用 PRP 的 GUI 建模器打开查看
+- **`pascal-unit-rewriter\Z-H265_Model.OX2`** — 由任务单生成的 PRP 执行模型（三流：Unit / Pattern / Custom），供 `PRP.exe -M:<model> -D:<目录>` 使用
 
 ## 原始绝对路径与重跑前提
 
