@@ -6,12 +6,10 @@ This directory keeps the exact input files used to assemble this repository from
 
 ## Contents
 
-| File | Purpose |
-|---|---|
-| `codebuilder\Z-H265.code_cfg` | CodeBuilder (SourceCodeBuilderTool) export config: 5 rules export the mother H.265 directory into `src\` (excluding the `Z.DrawEngine.H265.pas` display bridge), the Z-framework base, raster-library closure, and 3 shared `Z.h264.*` helper units into `dep\` (`X:\Render` 216 items, `X:\` 86 items, `X:\h264` 3 items), the Lazarus labs into `demo\`, and clean `Z.Define.inc` |
-| `pascal-unit-rewriter\job.json` | PascalRewriteModelCli `pascal-unit-rewrite/v1` job spec: 19 Unit rules renaming `Z.h265.*` in `src\` (16 `.pas` + 3 `.inc`: `CabacDec.Data.inc`, `Tables.Data.inc`, `Tables.Idct.inc`) to `H265.*`; 0 Symbol rules, 0 Custom rules |
-| `pascal-unit-rewriter\Z-H265.OX2` | Workspace generated from the job spec (five streams: Define / Unit / Pattern / Custom / Cfg), viewable in the PRP GUI modeler |
-| `pascal-unit-rewriter\Z-H265_Model.OX2` | PRP execution model generated from the job spec (three streams: Unit / Pattern / Custom) for `PRP.exe -M:<model> -D:<directory>` |
+- **`codebuilder\Z-H265.code_cfg`** — CodeBuilder (SourceCodeBuilderTool) export config: 5 rules export the mother H.265 directory into `src\` (excluding the `Z.DrawEngine.H265.pas` display bridge), the Z-framework base, raster-library closure, and 3 shared `Z.h264.*` helper units into `dep\` (`X:\Render` 216 items, `X:\` 86 items, `X:\h264` 3 items), the Lazarus labs into `demo\`, and clean `Z.Define.inc`
+- **`pascal-unit-rewriter\job.json`** — PascalRewriteModelCli `pascal-unit-rewrite/v1` job spec: 19 Unit rules renaming `Z.h265.*` in `src\` (16 `.pas` + 3 `.inc`: `CabacDec.Data.inc`, `Tables.Data.inc`, `Tables.Idct.inc`) to `H265.*`; 0 Symbol rules, 0 Custom rules
+- **`pascal-unit-rewriter\Z-H265.OX2`** — Workspace generated from the job spec (five streams: Define / Unit / Pattern / Custom / Cfg), viewable in the PRP GUI modeler
+- **`pascal-unit-rewriter\Z-H265_Model.OX2`** — PRP execution model generated from the job spec (three streams: Unit / Pattern / Custom) for `PRP.exe -M:<model> -D:<directory>`
 
 ## Original absolute paths and rerun preconditions
 
