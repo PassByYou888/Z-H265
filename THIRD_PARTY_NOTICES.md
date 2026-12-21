@@ -136,7 +136,7 @@
 1. **内置默认位图字体资源**
    - 文件：`dep/Z.MemoryRaster.Font.inc`、`dep/Z.MemoryRaster.Font.Data.inc`、
      `dep/MemoryRaster_DefaultFont.RES`（编译时由 `Z.MemoryRaster.Font.inc` 的 `{$RESOURCE}` 引用）。
-   - 现状：生成自 `X:\zAI\FontBuild` 的 `LittleFont.zfont` 位图字体缓存，仓库内没有记录原始字体名称与
+   - 现状：生成自 `<core-lib>\zAI\FontBuild` 的 `LittleFont.zfont` 位图字体缓存，仓库内没有记录原始字体名称与
      字体许可。它是低分辨率位图字体图集，但为审慎起见，在商业发布前应补充原字体许可证明，或改用
      明确开源许可的字体重新生成并替换。
 2. **Serpent / MARS / Twofish 等 AES 候选算法的参考实现提示**
