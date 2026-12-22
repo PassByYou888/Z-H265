@@ -6,6 +6,8 @@
 
 **一个纯 Pascal 的 H.265/HEVC IRAP 编解码库：Annex-B 裸流读写门面、16x16 CTB 帧内编码器与解码器、片级并行多线程编码/多线程解码、帧级批解码和 Win64 x64 SIMD 内核；仓库自带完整的 Z 系基础与光栅库依赖闭包，兼容 FPC 3.2.2 与 Delphi 13 语法，GPL-3.0-or-later 许可证。**
 
+---
+
 ## 这个仓库有什么用
 
 - **H.265 IRAP 帧内编码**：`TH265_Writer` 把 `TMRaster` 帧编码为 Annex-B 裸流（`.h265` / `.hevc`），接口形状对齐 `TFFMPEG_Writer` 与 `TH264_Writer`。每个访问单元是带独立 VPS/SPS/PPS 的帧内 IRAP 图像，默认关键图像 NAL 类型为 `IDR_W_RADL`（19），可通过 `KeyPictureNalType` 选择 `IDR_N_LP`（20）或 `CRA_NUT`（21）；支持恒定 QP（0..51）、SPS VUI 帧率、环路去块与 Beta/Tc 偏移、Cb/Cr 色度 QP 偏移、`PpsInitQpMinus26`；编码尺寸须为 16 的倍数（最小 16x16）。
@@ -25,19 +27,7 @@
 
 如果要解码普通网络视频（HEVC Main/Main10、B 帧、P 帧、10-bit）、封装 MP4/MKV、播放音频或做通用播放器，本仓库不承担这些职责，应选择 FFmpeg 或 [Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit) 等完整体系；本仓库可作为其底层帧内 IRAP 编解码组件。
 
-## 依赖与仓库结构
-
-- `src\` —— H.265 本体（25 个文件）：16 个 `.pas`、3 个 `.inc`、3 个 Win64 COFF `.obj`、3 个 GNU as `.s`。
-- `dep\` —— 依赖闭包（305 个文件）：197 个 `.pas`、105 个 `.inc`、2 个 `.obj`、1 个 `MemoryRaster_DefaultFont.RES`。
-- `demo\` —— 三台 Lazarus/FPC 实验台、`pmmake.pms` 与 `screenshots\` 截图目录。
-- `source-data\` —— CodeBuilder 配置、PRU 任务单与 OX2 工作区/执行模型。
-- 根目录 —— `README.md`、`README_en.md`、`llms.txt`、`LICENSE`（GPL-3.0-or-later 全文与上游归属说明）、`THIRD_PARTY_NOTICES.md`（第三方来源、版权与许可清单）、`LICENSES/`（第三方许可全文：LGPL/MIT/BSD/Apache/IJG/AGG）、`.gitignore`。
-
-**为什么需要 `dep\`**：`src\` 的 Reader / Writer 直接面对 `TMRaster` 与 `TPlanarImage`，依赖 `Z.MemoryRaster` 光栅库做图像读写与缩放；光栅库又依赖 `Z.Core`、`Z.PascalStrings`、`Z.UnicodeMixedLib`、`Z.MemoryStream`、`Z.Geometry2D/3D`、`Z.Status`、`Z.Agg` 等 Z 系基础单元。`H265.Image_LIB` 的 YV12 / Raster 转换还复用了共享的 `Z.h264.Common`（并传递引用 `Z.h264.Stats` / `Z.h264.Types`），所以 `dep\` 内保留这 3 个 `Z.h264.*` 原文件，不重命名、不重复造轮子。`dep\` 是按编译期真实引用关系（`uses` + `{$I}` + `{$L}` + `{$RESOURCE}`）算出的传递闭包，包含全部 `.inc`、MD5 对象文件与内置字体资源（`Z.MemoryRaster.Font.inc` 通过 `{$RESOURCE}` 引用）。详见 [`dep/README.md`](dep/README.md)。
-
-**编译路径**：把 `src\` 与 `dep\` 同时加入单元搜索路径即可（Lazarus 的 `OtherUnitFiles` / 命令行 `-Fu`，Delphi 的 Library Path 或 `-U`）；`{$I ..\dep\Z.Define.inc}`、`{$I H265.Tables.Data.inc}` 等 include 指令按源文件所在目录相对解析，不需要额外 include 搜索路径。`H265.Simd.pas` 只在 `MSWINDOWS` + `CPUX64` 目标定义 `H265_X64_ASM` 并链接 COFF 对象，其他目标自动走纯 Pascal 路径；可在命令行定义 `H265_NO_ASM` 强制走纯 Pascal 路径做对照。
-
-**核心单元一览**：`H265.Reader` / `H265.Writer`（裸流读写门面）、`H265.Encoder` / `H265.Decoder`（编解码主循环与线程池）、`H265.Params`（VPS/SPS/PPS 与 slice header）、`H265.CABAC` + `H265.CabacDec.Data.inc`（CABAC 引擎与查表）、`H265.Residual`（残差系数语法）、`H265.Transform` + `H265.Tables` + `H265.Tables.Data.inc` + `H265.Tables.Idct.inc`（整数变换与表）、`H265.IntraPred` / `H265.InterPred`（帧内/帧间预测）、`H265.Deblock`（环路去块）、`H265.Simd`（SIMD 调度与纯 Pascal 回退）、`H265.BitStream`、`H265.Types`、`H265.Image_LIB`。
+---
 
 ## 最小使用方式
 
@@ -109,6 +99,8 @@ demo\Binary\_001_H265_ReaderWriterLab.exe -auto
 
 当前仓库只有 3 个 Lazarus `.lpr`，因此 `demo\pmmake.pms` 生成 3 个 `.lpi`，暂无 `.dproj`（脚本保留 `kinds = both`，以后新增 `.dpr` 会自动生成对应 `.dproj`）。演示代码是 LCL 工程，只随 Lazarus / FPC 构建；`src\` + `dep\` 本身是纯 Pascal 单元，可供 Delphi 工程直接引用。
 
+---
+
 ## 项目状态与边界
 
 - **核心能力**：✅ 8-bit 4:2:0 帧内 IRAP 编码（VPS/SPS/PPS + slice + CABAC + 残差 + 帧内预测 + 去块）、IRAP 子集解码（单/多 slice、planar 输出）、Annex-B 裸流读写门面、访问单元索引与 Seek、Fit / 零拷贝读取、片级并行多线程编码与多线程解码、帧级批解码、Win64 x64 SIMD 内核。
@@ -129,6 +121,43 @@ demo\Binary\_001_H265_ReaderWriterLab.exe -auto
 
 **快速自评**：① 你会分发源码或二进制吗？→ 先准备 GPLv3 对应源码与第三方声明。② 你要闭源/静态链接吗？→ 先确认能否接受 GPLv3 与 LGPL 义务。③ 你是商业/应用商店/硬件分发吗？→ 先评估 HEVC 专利，并处理上方两项“尚未完全核实”的来源。④ 不接受上述任一风险？→ 请不要使用或分发本仓库，或先完成替换/授权后再用。
 
+---
+
+## 算法、著作权、专利与许可说明
+
+> 本节不是法律意见。商业使用请结合所在法域咨询专业律师。
+
+- **著作权与许可**：本仓库的 `src\`（除下方列出的 FFmpeg 派生部分外）、`demo\`、`source-data\` 与项目文档由作者（老张 / PassByYou888）编写，按根目录 [`LICENSE`](LICENSE) 的 **GNU General Public License v3.0 or later** 发布（Copyright (C) 2026 老张）。`dep\` 中既有作者编写/整理的 Z 系适配代码，也包含第三方组件与上游派生部分：FFmpeg 的 CABAC 查表与 HEVC 参考实现（LGPL-2.1-or-later）、Z-H264 共享单元（GPL-3.0-or-later）、AGG/AggPasMod、pascal_jls（MIT）、CharLS（BSD-3-Clause）、JsonDataObjects（MIT）、mbed TLS Blowfish（Apache-2.0）、IJG JPEG、libwebp（BSD-3-Clause）和 FastMD5/MD5_Transform 汇编（LGPL-3.0-or-later 选项）。这些部分的版权归各自作者，完整清单、文件对应关系与许可全文见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 和 [`LICENSES/`](LICENSES/)。`dep/Z.AES.pas` 与 `dep/Z.Int128.pas` 已于 2026-12-20 替换为独立编写的实现，不再含来源不明代码。x265 仅作为兼容性/测试对照名称出现，本仓库不含其源码。GPLv3 要求分发（包括二进制分发）时提供对应源码并沿用 GPLv3 许可并保留第三方版权/许可声明；如需要宽松许可证版本，必须替换上述查表、参考实现与受 GPL/LGPL 约束的部分，本仓库未做这种剥离。
+- **格式与实现**：实现的是 ITU-T H.265 / ISO/IEC 23008-2（HEVC）的帧内 IRAP 子集与 Annex-B 字节流格式。ISO/IEC 标准文本本身受著作权保护，本仓库未附带规范文本；源码中的量化表、CABAC 状态表、扫描表、变换矩阵等为互操作所需的规范定义数值。x64 SIMD 目标文件由仓库内汇编源在 Win64 环境生成/随仓库提供。
+- **算法**：CABAC 算术编解码、反量化与整数变换、planar/DC/角度帧内预测、残差扫描与环路去块均为公开的数学与工程方法；著作权保护具体代码表达，不延及抽象算法或格式思想，不同法域认定不同。
+- **专利**：H.265 / HEVC 不是免版税标准。Access Advance、Via LA（HEVC / VVC 等专利池）及其他独立许可方管理大量 HEVC 专利；专利具有地域性和时效性，改进专利或延续案可能仍有效。商业分发 HEVC 编码器或解码器（尤其硬件产品或应用商店软件）在部分国家/地区可能需要取得专利许可；作者未做专利检索或 FTO 分析，也不提供任何专利许可（GPLv3 仅涉及代码著作权）。商业发布前请自行检索或咨询律师；需要免版税替代时可考虑作者的其他编解码仓库。
+- **名称与标识**：`Z-H265`、`H.265`、`HEVC`、`ITU-T H.265`、`ISO/IEC 23008-2`、`FFmpeg`、`x265` 等名称仅用于说明格式兼容性与来源，不代表 ITU-T、ISO/IEC、Access Advance、Via LA、FFmpeg 或 x265 的官方认证、赞助或背书。
+- **无担保**：本项目按“现状”提供，不提供任何明示或暗示担保，使用风险由使用者自行承担，详见 [`LICENSE`](LICENSE)。
+
+---
+
+## 许可证
+
+**GPL-3.0-or-later** —— 可自由使用、复制、修改、分发，分发衍生作品或二进制时须沿用 GPLv3 并提供对应源码，同时保留本仓库及第三方版权/许可声明（见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 [`LICENSES/`](LICENSES/)）。由于包含 FFmpeg 派生部分、Z-H264 共享单元、LGPL/MPL/Apache/BSD/MIT/IJG/AGG 组件及内置字体资源，本仓库不能直接改写为 MIT 等单一宽松许可；第三方许可全文仍适用于各自组件。全文见 [`LICENSE`](LICENSE)。
+
+---
+
+## 依赖与仓库结构
+
+- `src\` —— H.265 本体（25 个文件）：16 个 `.pas`、3 个 `.inc`、3 个 Win64 COFF `.obj`、3 个 GNU as `.s`。
+- `dep\` —— 依赖闭包（305 个文件）：197 个 `.pas`、105 个 `.inc`、2 个 `.obj`、1 个 `MemoryRaster_DefaultFont.RES`。
+- `demo\` —— 三台 Lazarus/FPC 实验台、`pmmake.pms` 与 `screenshots\` 截图目录。
+- `source-data\` —— CodeBuilder 配置、PRU 任务单与 OX2 工作区/执行模型。
+- 根目录 —— `README.md`、`README_en.md`、`llms.txt`、`LICENSE`（GPL-3.0-or-later 全文与上游归属说明）、`THIRD_PARTY_NOTICES.md`（第三方来源、版权与许可清单）、`LICENSES/`（第三方许可全文：LGPL/MIT/BSD/Apache/IJG/AGG）、`.gitignore`。
+
+**为什么需要 `dep\`**：`src\` 的 Reader / Writer 直接面对 `TMRaster` 与 `TPlanarImage`，依赖 `Z.MemoryRaster` 光栅库做图像读写与缩放；光栅库又依赖 `Z.Core`、`Z.PascalStrings`、`Z.UnicodeMixedLib`、`Z.MemoryStream`、`Z.Geometry2D/3D`、`Z.Status`、`Z.Agg` 等 Z 系基础单元。`H265.Image_LIB` 的 YV12 / Raster 转换还复用了共享的 `Z.h264.Common`（并传递引用 `Z.h264.Stats` / `Z.h264.Types`），所以 `dep\` 内保留这 3 个 `Z.h264.*` 原文件，不重命名、不重复造轮子。`dep\` 是按编译期真实引用关系（`uses` + `{$I}` + `{$L}` + `{$RESOURCE}`）算出的传递闭包，包含全部 `.inc`、MD5 对象文件与内置字体资源（`Z.MemoryRaster.Font.inc` 通过 `{$RESOURCE}` 引用）。详见 [`dep/README.md`](dep/README.md)。
+
+**编译路径**：把 `src\` 与 `dep\` 同时加入单元搜索路径即可（Lazarus 的 `OtherUnitFiles` / 命令行 `-Fu`，Delphi 的 Library Path 或 `-U`）；`{$I ..\dep\Z.Define.inc}`、`{$I H265.Tables.Data.inc}` 等 include 指令按源文件所在目录相对解析，不需要额外 include 搜索路径。`H265.Simd.pas` 只在 `MSWINDOWS` + `CPUX64` 目标定义 `H265_X64_ASM` 并链接 COFF 对象，其他目标自动走纯 Pascal 路径；可在命令行定义 `H265_NO_ASM` 强制走纯 Pascal 路径做对照。
+
+**核心单元一览**：`H265.Reader` / `H265.Writer`（裸流读写门面）、`H265.Encoder` / `H265.Decoder`（编解码主循环与线程池）、`H265.Params`（VPS/SPS/PPS 与 slice header）、`H265.CABAC` + `H265.CabacDec.Data.inc`（CABAC 引擎与查表）、`H265.Residual`（残差系数语法）、`H265.Transform` + `H265.Tables` + `H265.Tables.Data.inc` + `H265.Tables.Idct.inc`（整数变换与表）、`H265.IntraPred` / `H265.InterPred`（帧内/帧间预测）、`H265.Deblock`（环路去块）、`H265.Simd`（SIMD 调度与纯 Pascal 回退）、`H265.BitStream`、`H265.Types`、`H265.Image_LIB`。
+
+---
+
 ## 相关项目：Z 系音视频技术体系
 
 Z 系音视频技术体系由**音视频应用框架**、**基础视频支持库**和**基础音频支持库**组成。各仓库之间**没有强制代码依赖**，都能单独复制使用；但在技术体系上它们同属一个整体，由上层应用框架把编解码库集结成一套完整的纯 Pascal 媒体栈。
@@ -148,49 +177,6 @@ Z 系音视频技术体系由**音视频应用框架**、**基础视频支持库
 
 **本仓库在体系中的位置**：本仓库（Z-H265）是**基础视频支持库**，只负责 H.265/HEVC 帧内 IRAP 视频编解码，不强制依赖其他编解码仓库。[Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit) 的 `dep/` 带入了本仓库的 `Z.h265.*` 单元，用于容器封装、播放与流媒体；本仓库 `dep/` 中保留的 `Z.h264.Common` / `Stats` / `Types` 来自同属**基础视频支持库**的 [Z-H264](https://github.com/PassByYou888/Z-H264)，只承担共享颜色转换。音频侧由四个**基础音频支持库**（[Z-MP3](https://github.com/PassByYou888/Z-MP3)、[Z-AAC](https://github.com/PassByYou888/Z-AAC)、[Z-Flac](https://github.com/PassByYou888/Z-Flac)、[Z-Opus](https://github.com/PassByYou888/Z-Opus)）和音频应用框架 [MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal) 承担，并与本仓库在 Z-MediaKit 中汇合。
 
-## 算法、著作权、专利与许可说明
-
-> 本节不是法律意见。商业使用请结合所在法域咨询专业律师。
-
-- **著作权与许可**：本仓库的 `src\`（除下方列出的 FFmpeg 派生部分外）、`demo\`、`source-data\` 与项目文档由作者（老张 / PassByYou888）编写，按根目录 [`LICENSE`](LICENSE) 的 **GNU General Public License v3.0 or later** 发布（Copyright (C) 2026 老张）。`dep\` 中既有作者编写/整理的 Z 系适配代码，也包含第三方组件与上游派生部分：FFmpeg 的 CABAC 查表与 HEVC 参考实现（LGPL-2.1-or-later）、Z-H264 共享单元（GPL-3.0-or-later）、AGG/AggPasMod、pascal_jls（MIT）、CharLS（BSD-3-Clause）、JsonDataObjects（MIT）、mbed TLS Blowfish（Apache-2.0）、IJG JPEG、libwebp（BSD-3-Clause）和 FastMD5/MD5_Transform 汇编（LGPL-3.0-or-later 选项）。这些部分的版权归各自作者，完整清单、文件对应关系与许可全文见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 和 [`LICENSES/`](LICENSES/)。`dep/Z.AES.pas` 与 `dep/Z.Int128.pas` 已于 2026-12-20 替换为独立编写的实现，不再含来源不明代码。x265 仅作为兼容性/测试对照名称出现，本仓库不含其源码。GPLv3 要求分发（包括二进制分发）时提供对应源码并沿用 GPLv3 许可并保留第三方版权/许可声明；如需要宽松许可证版本，必须替换上述查表、参考实现与受 GPL/LGPL 约束的部分，本仓库未做这种剥离。
-- **格式与实现**：实现的是 ITU-T H.265 / ISO/IEC 23008-2（HEVC）的帧内 IRAP 子集与 Annex-B 字节流格式。ISO/IEC 标准文本本身受著作权保护，本仓库未附带规范文本；源码中的量化表、CABAC 状态表、扫描表、变换矩阵等为互操作所需的规范定义数值。x64 SIMD 目标文件由仓库内汇编源在 Win64 环境生成/随仓库提供。
-- **算法**：CABAC 算术编解码、反量化与整数变换、planar/DC/角度帧内预测、残差扫描与环路去块均为公开的数学与工程方法；著作权保护具体代码表达，不延及抽象算法或格式思想，不同法域认定不同。
-- **专利**：H.265 / HEVC 不是免版税标准。Access Advance、Via LA（HEVC / VVC 等专利池）及其他独立许可方管理大量 HEVC 专利；专利具有地域性和时效性，改进专利或延续案可能仍有效。商业分发 HEVC 编码器或解码器（尤其硬件产品或应用商店软件）在部分国家/地区可能需要取得专利许可；作者未做专利检索或 FTO 分析，也不提供任何专利许可（GPLv3 仅涉及代码著作权）。商业发布前请自行检索或咨询律师；需要免版税替代时可考虑作者的其他编解码仓库。
-- **名称与标识**：`Z-H265`、`H.265`、`HEVC`、`ITU-T H.265`、`ISO/IEC 23008-2`、`FFmpeg`、`x265` 等名称仅用于说明格式兼容性与来源，不代表 ITU-T、ISO/IEC、Access Advance、Via LA、FFmpeg 或 x265 的官方认证、赞助或背书。
-- **无担保**：本项目按“现状”提供，不提供任何明示或暗示担保，使用风险由使用者自行承担，详见 [`LICENSE`](LICENSE)。
-
-## 许可证
-
-**GPL-3.0-or-later** —— 可自由使用、复制、修改、分发，分发衍生作品或二进制时须沿用 GPLv3 并提供对应源码，同时保留本仓库及第三方版权/许可声明（见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 [`LICENSES/`](LICENSES/)）。由于包含 FFmpeg 派生部分、Z-H264 共享单元、LGPL/MPL/Apache/BSD/MIT/IJG/AGG 组件及内置字体资源，本仓库不能直接改写为 MIT 等单一宽松许可；第三方许可全文仍适用于各自组件。全文见 [`LICENSE`](LICENSE)。
-
-## 关于作者
-
-**老张（QQ: 600585）**
-
-把 Z 系里积累的纯 Pascal H.265/HEVC IRAP 编解码器、读写门面、多线程编码/解码与实验台整理成一个自足仓库：不剥离 Z 系基础与光栅库依赖，克隆下来就能编译、运行、改参数。
-
-欢迎提 Issue、PR 或直接拿去集成。采用前请务必自行编译并验证你的实际场景；涉及 HEVC 专利与上游查表来源时请遵守 GPLv3 与当地法律要求。
-
-**2026**，持续维护中。
-
----
-
-## 全部 Demo 界面截图
-
-以下截图来自三台 Lazarus / FPC 实验台的 `-auto` 自测运行，已用仓库配套光栅库（MemoryRaster）转为质量 50 的 JPG，保存在 `demo\screenshots\`。
-
-**_001_H265_ReaderWriterLab**：H.265 读写门面综合实验台，录制 / 播放 / 打开 `.h265` 裸流，支持逐帧步进（每帧均为独立 IDR）、Fit 缩放，内置 55 项自测。
-
-![](demo/screenshots/_001_H265_ReaderWriterLab.jpg)
-
-**_002_H265_EncoderLab**：编码参数实验台，逐项调节尺寸、帧率、帧数、QP、环路去块、色度偏移、关键图像 NAL 类型与多线程参数，并可回读校验 PSNR，内置 153 项自测。
-
-![](demo/screenshots/_002_H265_EncoderLab.jpg)
-
-**_003_H265_DecoderLab**：解码参数实验台，逐帧解码与 Seek、解码去块开关与偏移、缩放与拷贝模式、多线程与批解码开关，内置 25 项自测。
-
-![](demo/screenshots/_003_H265_DecoderLab.jpg)
-
 ---
 
 ## 技术体系构成
@@ -200,6 +186,8 @@ Z 系音视频技术体系由**音视频应用框架**、**基础视频支持库
 - H.265 / HEVC 视频编解码体系（S14）
 - 渲染与图形体系（S09）
 - 基础库体系（S01）
+
+---
 
 ## 代码量统计
 
@@ -222,3 +210,33 @@ Z 系音视频技术体系由**音视频应用框架**、**基础视频支持库
 - DeepSeek（deepseek-v4-pro 白天价）：约 ¥1,088（$153）
 - Claude（Claude Sonnet 5.5/5.6）：约 ¥2,341（$330）
 - GPT（GPT-6.2 Sol）：约 ¥2,341（$330）
+
+---
+
+## 全部 Demo 界面截图
+
+以下截图来自三台 Lazarus / FPC 实验台的 `-auto` 自测运行，已用仓库配套光栅库（MemoryRaster）转为质量 50 的 JPG，保存在 `demo\screenshots\`。
+
+**_001_H265_ReaderWriterLab**：H.265 读写门面综合实验台，录制 / 播放 / 打开 `.h265` 裸流，支持逐帧步进（每帧均为独立 IDR）、Fit 缩放，内置 55 项自测。
+
+![](demo/screenshots/_001_H265_ReaderWriterLab.jpg)
+
+**_002_H265_EncoderLab**：编码参数实验台，逐项调节尺寸、帧率、帧数、QP、环路去块、色度偏移、关键图像 NAL 类型与多线程参数，并可回读校验 PSNR，内置 153 项自测。
+
+![](demo/screenshots/_002_H265_EncoderLab.jpg)
+
+**_003_H265_DecoderLab**：解码参数实验台，逐帧解码与 Seek、解码去块开关与偏移、缩放与拷贝模式、多线程与批解码开关，内置 25 项自测。
+
+![](demo/screenshots/_003_H265_DecoderLab.jpg)
+
+---
+
+## 关于作者
+
+**老张（QQ: 600585）**
+
+把 Z 系里积累的纯 Pascal H.265/HEVC IRAP 编解码器、读写门面、多线程编码/解码与实验台整理成一个自足仓库：不剥离 Z 系基础与光栅库依赖，克隆下来就能编译、运行、改参数。
+
+欢迎提 Issue、PR 或直接拿去集成。采用前请务必自行编译并验证你的实际场景；涉及 HEVC 专利与上游查表来源时请遵守 GPLv3 与当地法律要求。
+
+**2026**，持续维护中。
