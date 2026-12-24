@@ -127,6 +127,7 @@ Dependencies (`dep\`): Z-framework base (`Z.Core`, `Z.PascalStrings`, `Z.UPascal
 
 - FPC 3.2.2 (Windows x64, Lazarus Release): `pmmake demo\pmmake.pms --build --mode=Release` baseline 3/3 builds OK; after PRU rename of 19 files (16 `.pas` + 3 `.inc`) and demo `uses` updates, rebuild 3/3 OK; `pmmake` idempotent (`corrected=0 kept=3`).
 - Demo `-auto` self-tests: `_001` 55 PASS / 0 FAIL, `_002` 153 PASS / 0 FAIL, `_003` 25 PASS / 0 FAIL; all exit code 0.
+- Linux x86_64 (FPC 3.2.2, console smoke `tests/linux_smoke/smoke_h265_linux.pas`): `src` + `dep` compile; 4 frames 128x128 (IDR per frame, QP 26) encode→decode round trip passes in 3 thread modes (single slice / fixed 4 slices / auto), mean |dY| 1.25 / 1.22 / 1.24, exit 0. LCL GUI demos were not built on Linux.
 - PRU rename: 16 `Z.h265.*.pas` → `H265.*.pas` plus 3 includes → `H265.*.inc`; 3 demo form uses clauses updated by PRP; no old `Z.h265.` identifiers remain in `src\` / `demo\` sources. PRP touched 2 unrelated `dep\` files; both restored from pre-rename backup and verified byte-identical.
 - Delphi 13 Win64 was not re-checked with `dcc64` on this exported snapshot.
 
@@ -135,7 +136,7 @@ Dependencies (`dep\`): Z-framework base (`Z.Core`, `Z.PascalStrings`, `Z.UPascal
 - Intra-IRAP subset only: no inter P/B-picture encoding, no Main/Main10 profile, no 10-bit, no 4:2:2/4:4:4, no tiles/WPP, no PCM/transquant bypass, no conformance-window cropping; coded width/height must be multiples of 16.
 - Encoder is pure Pascal (plus Win64 x64 SIMD kernels) and slower than x265; high resolution / high frame rate requires benchmarking.
 - x64 SIMD `.obj` are Win64 COFF; non-Win64 targets must not link them (pure-Pascal path is automatic or via `H265_NO_ASM`).
-- Non-Win64 platforms (Linux/macOS/ARM/mobile) and Delphi use are not tested on this repository snapshot.
+- Linux x86_64 is compile- and run-verified for the library units (console smoke only); LCL GUI demos, macOS / ARM / mobile targets and Delphi are not tested on this repository snapshot.
 - No MP4/MKV muxing, no audio, no network/streaming protocol, no general-purpose media player.
 - H.265/HEVC patent licensing is separate from GPLv3; no FTO analysis or patent license provided.
 - `dep\` is a fixed dependency closure snapshot, not a general Z-framework SDK; modifying it is not recommended.
