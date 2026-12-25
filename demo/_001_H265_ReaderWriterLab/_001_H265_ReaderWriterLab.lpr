@@ -1,13 +1,13 @@
 program _001_H265_ReaderWriterLab;
 
 { H.265 Reader / Writer Lab - Lazarus / FPC (LCL) demo for the two standalone
-  pure-Pascal libraries in src:
+  pure-Pascal libraries in X:\h265:
 
-    H265.Reader.pas  TH265_Reader  indexes an Annex-B HEVC elementary stream
+    Z.h265.Reader.pas  TH265_Reader  indexes an Annex-B HEVC elementary stream
                                      into access units, decodes one picture at
                                      a time, seeks by frame/second and fits the
                                      view to any rectangle
-    H265.Writer.pas  TH265_Writer  encodes rasters into an Annex-B stream
+    Z.h265.Writer.pas  TH265_Writer  encodes rasters into an Annex-B stream
                                      with the pure-Pascal intra-only H.265
                                      encoder (VPS/SPS/PPS + IDR per frame)
 

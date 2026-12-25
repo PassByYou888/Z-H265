@@ -1,7 +1,7 @@
 object _003_H265_DecoderLabForm: T_003_H265_DecoderLabForm
   Left = 80
   Top = 40
-  Caption = 'H.265 Decoder Lab  (H265.Reader / HEVC decoder playground)'
+  Caption = 'H.265 Decoder Lab  (Z.H265.Reader / HEVC decoder playground)'
   ClientHeight = 840
   ClientWidth = 1360
   Constraints.MinHeight = 780
@@ -353,7 +353,7 @@ object _003_H265_DecoderLabForm: T_003_H265_DecoderLabForm
       BorderSpacing.Left = 8
       BorderSpacing.Right = 8
       Caption = 
-        'Purpose: decode <exe>_input.h265 with H265.Reader and try HEVC ' +
+        'Purpose: decode <exe>_input.h265 with Z.H265.Reader and try HEVC ' +
         'decoder options. Click path: 1) click Generate sample (or open an ' +
         'existing clip from startup); 2) edit Fit / Seek / decoder options ' +
         'on the left; 3) click Decode frame; 4) Next frame / Prev frame ' +

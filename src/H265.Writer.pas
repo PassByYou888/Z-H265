@@ -15,7 +15,7 @@
     end;
 
   Differences from TFFMPEG_Writer that follow from the encoder itself:
-  - The pure-Pascal H.265 encoder in H265.Encoder produces intra-only IRAP
+  - The pure-Pascal H.265 encoder in Z.h265.Encoder produces intra-only IRAP
     pictures (planar intra prediction, 16x16 coding tree blocks). Every call to
     EncodeRaster therefore emits one independently decodable access unit with
     its own VPS/SPS/PPS. The default key picture NAL type is IDR_W_RADL (19);
@@ -43,7 +43,7 @@
     Width x Height it is resampled once into an internal scratch raster, so
     the caller's raster is never modified.
   - Raster pixels (BGRA TMRaster) are converted to 4:2:0 YV12 through the
-    shared Z.h264.Common colour conversion used by H265.Image_LIB. }
+    shared Z.h264.Common colour conversion used by Z.h265.Image_LIB. }
 unit H265.Writer;
 
 {$DEFINE FPC_DELPHI_MODE}

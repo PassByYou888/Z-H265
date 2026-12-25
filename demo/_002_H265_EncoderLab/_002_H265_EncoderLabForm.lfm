@@ -1,7 +1,7 @@
 object _002_H265_EncoderLabForm: T_002_H265_EncoderLabForm
   Left = 70
   Top = 40
-  Caption = 'H.265 Encoder Lab  (H265.Writer / HEVC parameter playground)'
+  Caption = 'H.265 Encoder Lab  (Z.H265.Writer / HEVC parameter playground)'
   ClientHeight = 820
   ClientWidth = 1360
   Constraints.MinHeight = 720
@@ -415,11 +415,11 @@ object _002_H265_EncoderLabForm: T_002_H265_EncoderLabForm
       BorderSpacing.Left = 8
       BorderSpacing.Right = 8
       Caption = 
-        'Purpose: experiment with H265.Writer (TH265_Writer) encoder ' +
+        'Purpose: experiment with Z.H265.Writer (TH265_Writer) encoder ' +
         'parameters and compare with H.264. Click path: 1) edit values on ' +
         'the left or click Defaults; 2) click Encode clip to write ' +
         '<exe>_encoded.h265; 3) click Decode + verify to re-read the stream ' +
-        'with H265.Reader, inspect parsed SPS/PPS/NAL type and check PSNR; ' +
+        'with Z.H265.Reader, inspect parsed SPS/PPS/NAL type and check PSNR; ' +
         '4) click Self test for automated checks. Details for every ' +
         'parameter are listed below.'
       WordWrap = True

@@ -1,6 +1,6 @@
 program _002_H265_EncoderLab;
 
-{ H.265 Encoder Lab - Lazarus / FPC (LCL) demo for src\H265.Writer.pas
+{ H.265 Encoder Lab - Lazarus / FPC (LCL) demo for X:\h265\Z.h265.Writer.pas
   (TH265_Writer).
 
   Purpose: expose the HEVC-specific encoder parameters of the pure-Pascal

@@ -1,6 +1,6 @@
 # x64 deblocking kernels for the pure-Pascal H.265/HEVC codec.
 #
-# These are scalar transliterations of H265.Deblock.pas, not vector code:
+# These are scalar transliterations of Z.h265.Deblock.pas, not vector code:
 # the two halves of an edge segment read and write overlapping samples, so the
 # visiting order has to stay exactly the same as in the Pascal reference. What
 # the assembler buys here is the removal of range checks and the Int64 helpers

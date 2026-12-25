@@ -1,6 +1,6 @@
 program _003_H265_DecoderLab;
 
-{ H.265 Decoder Lab - Lazarus / FPC (LCL) demo for src\H265.Reader.pas
+{ H.265 Decoder Lab - Lazarus / FPC (LCL) demo for X:\h265\Z.h265.Reader.pas
   (TH265_Reader + TH265Decoder).
 
   Purpose: exercise HEVC decoding options and inspect the parsed SPS/PPS:

@@ -1,6 +1,6 @@
 unit _003_H265_DecoderLabForm;
 
-{ H.265 Decoder Lab - Lazarus / FPC (LCL) demo for H265.Reader (TH265_Reader).
+{ H.265 Decoder Lab - Lazarus / FPC (LCL) demo for Z.h265.Reader (TH265_Reader).
   It demonstrates the HEVC decoding controls and stream inspector:
     - exact frame seek, ResetFit scaling, copy vs zero-copy ReadFrame
     - DecoderLoopFilterEnabled: skip HEVC in-loop deblocking for analysis

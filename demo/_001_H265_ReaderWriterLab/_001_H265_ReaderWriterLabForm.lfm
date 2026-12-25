@@ -1,7 +1,7 @@
 object _001_H265_ReaderWriterLabForm: T_001_H265_ReaderWriterLabForm
   Left = 100
   Top = 60
-  Caption = 'H.265 Reader / Writer Lab  (H265.Reader + H265.Writer)'
+  Caption = 'H.265 Reader / Writer Lab  (Z.h265.Reader + Z.h265.Writer)'
   ClientHeight = 760
   ClientWidth = 1180
   Constraints.MinHeight = 520
@@ -292,7 +292,7 @@ object _001_H265_ReaderWriterLabForm: T_001_H265_ReaderWriterLabForm
       BorderSpacing.Right = 8
       BorderSpacing.Top = 4
       Caption = 
-        'Purpose: H265.Reader decode + H265.Writer encode (intra-only ' +
+        'Purpose: Z.h265.Reader decode + Z.h265.Writer encode (intra-only ' +
         'H.265: IDR every frame, 16x16 CTB, size multiple of 16). Clicks: ' +
         '"Record 120 frames" -> _record.h265; "Play"/"Pause"; "Open..."; ' +
         '"Prev frame"/"Next frame"; "Fit: ON/OFF"; "Self test". Stream ' +

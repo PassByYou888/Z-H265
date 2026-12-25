@@ -1,6 +1,6 @@
 unit _002_H265_EncoderLabForm;
 
-{ H.265 Encoder Lab - Lazarus / FPC (LCL) demo for H265.Writer (TH265_Writer).
+{ H.265 Encoder Lab - Lazarus / FPC (LCL) demo for Z.h265.Writer (TH265_Writer).
   It exposes the genuine HEVC parameter-set controls supported by the pure
   Pascal H.265 encoder:
     - SPS VUI timing from the FPS edit (vui_time_scale / vui_num_units_in_tick)

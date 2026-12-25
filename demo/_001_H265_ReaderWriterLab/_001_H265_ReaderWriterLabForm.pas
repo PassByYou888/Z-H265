@@ -1,8 +1,8 @@
 unit _001_H265_ReaderWriterLabForm;
 
 { Demo for the standalone H.265 reader / writer libraries (Lazarus / FPC, LCL).
-    - src\H265.Writer.pas  (TH265_Writer)  : rasters -> Annex-B stream
-    - src\H265.Reader.pas  (TH265_Reader)  : Annex-B stream -> frames,
+    - X:\h265\Z.h265.Writer.pas  (TH265_Writer)  : rasters -> Annex-B stream
+    - X:\h265\Z.h265.Reader.pas  (TH265_Reader)  : Annex-B stream -> frames,
                                                    seek and FitRect
 
   One demo folder, one form designed in the visual designer (.lfm); no control
@@ -1065,7 +1065,7 @@ begin
     begin
       c.Brush.Style := bsClear;
       c.Font.Color := clSilver;
-      hint := 'No stream loaded. Click "Record 120 frames" to create a clip with H265.Writer,' + sLineBreak +
+      hint := 'No stream loaded. Click "Record 120 frames" to create a clip with Z.h265.Writer,' + sLineBreak +
         'or "Open..." to pick a .h265 file. "Self test" runs the built-in checks in the log below.';
       c.TextRect(Rect(PicMargin, 0, PaintBox.Width - PicMargin, PaintBox.Height), 16, 24, hint);
       c.Brush.Style := bsSolid;

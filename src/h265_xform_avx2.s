@@ -4,13 +4,13 @@
 # arrives at [rsp+40]. YMM0-YMM5 are scratch, YMM6-YMM15 keep their lower
 # halves untouched, VZEROUPPER runs before every return.
 #
-# Both kernels are bit exact with the Pascal reference in H265.Transform.pas:
+# Both kernels are bit exact with the Pascal reference in Z.h265.Transform.pas:
 #   * every accumulator is int32; the worst-case bounds computed from the
 #     shipped matrices fit (FDCT pass 2 <= 1.97e9 for n=16, IDCT <= 4.7e7),
 #   * shifts are arithmetic (PSRAD == Sar64 for negative values),
 #   * saturation is PACKSSDW (== Clip3 to int16).
 #
-# The coefficient tables are built once by H265.Simd.H265_SIMD_Init:
+# The coefficient tables are built once by Z.h265.Simd.H265_SIMD_Init:
 #   TH265XformTables = record            offset
 #     FdctP1: array[0..15, 0..15] Int32;    0    pair packed words [T[k][2p], T[k][2p+1]]
 #     FdctP2: array[0..15, 0..15] Int32; 1024    T[y][k]
